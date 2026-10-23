@@ -10,6 +10,10 @@ module.exports = {
 
   // Anthropic
   ANTHROPIC_API_KEY: process.env.ANTHROPIC_API_KEY,
+  // Lead scoring is free and rule-based by default (enricher.js scoreWithRules).
+  // Set USE_CLAUDE_SCORING=true to score each lead with the paid Claude API instead.
+  USE_CLAUDE_SCORING: process.env.USE_CLAUDE_SCORING === 'true',
+  PRIME_CITIES: ['Dublin', 'San Ramon', 'Danville', 'Walnut Creek', 'Pleasanton'],
 
   // Outscraper
   OUTSCRAPER_API_KEY: process.env.OUTSCRAPER_API_KEY,
@@ -20,6 +24,21 @@ module.exports = {
 
   // Apollo
   APOLLO_API_KEY: process.env.APOLLO_API_KEY,
+
+  // Email sequence (sequence.js)
+  SENDER_NAME:          process.env.SENDER_NAME || 'Jennifer',
+  AGENCY_PHONE_DISPLAY: '707-208-6399',
+  // CAN-SPAM: cold email must include a real postal address (a PO box or virtual mailbox works).
+  POSTAL_ADDRESS:       process.env.POSTAL_ADDRESS || '',
+  SIGNATURE_STRIP_URL:  process.env.SIGNATURE_STRIP_URL || 'https://remodelerrank.com/images/email/project-strip.jpg',
+  STRIP_FROM_STEP:      parseInt(process.env.STRIP_FROM_STEP || '2', 10),
+  WORK_URL:             'https://remodelerrank.com/work',
+  // Optional one-line client result for email 5. Leave blank rather than invent one.
+  CASE_STUDY_LINE:      process.env.CASE_STUDY_LINE || '',
+  // On a reply, build the audit (Claude API, a few cents) and draft it as the answer.
+  AUTO_AUDIT_ON_REPLY:  process.env.AUTO_AUDIT_ON_REPLY !== 'false',
+  // Free key from Google Cloud raises PageSpeed limits; works without one at low volume.
+  PAGESPEED_API_KEY:    process.env.PAGESPEED_API_KEY || '',
 
   // Google
   GOOGLE_SHEETS_ID:          process.env.GOOGLE_SHEETS_ID,
@@ -36,7 +55,7 @@ module.exports = {
   // Gmail
   GMAIL_FROM: process.env.GMAIL_FROM || 'hey@remodelerrank.com',
 
-  // OpenPhone
+  // OpenPhone (paused Oct 2026: text drafts only appear when OPENPHONE_API_KEY is set)
   OPENPHONE_API_KEY:    process.env.OPENPHONE_API_KEY,
   OPENPHONE_NUMBER_ID:  process.env.OPENPHONE_NUMBER_ID,   // phoneNumberId from OpenPhone dashboard
   JENNIFER_PHONE:       process.env.JENNIFER_PHONE || '7072086399',

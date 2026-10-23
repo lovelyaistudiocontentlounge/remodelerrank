@@ -12,6 +12,7 @@ const REDIRECT_URI = `http://localhost:${PORT}`;
 const SCOPES = [
   'https://www.googleapis.com/auth/spreadsheets',
   'https://www.googleapis.com/auth/gmail.compose',
+  'https://www.googleapis.com/auth/gmail.readonly', // tracking.js: sent, replies, bounces
   'https://www.googleapis.com/auth/drive.file',
 ];
 

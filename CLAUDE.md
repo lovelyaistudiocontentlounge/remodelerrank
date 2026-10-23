@@ -10,11 +10,15 @@ Automated overnight lead generation, scoring, and outreach pipeline for **Remode
 
 **Owner:** Jennifer
 **Email:** hey@remodelerrank.com
-**Phone:** 925-940-9484
+**Phone:** 707-208-6399
 **Site:** remodelerrank.com (separate repo: Desktop/RemodelerRank)
 **Calendly:** https://calendly.com/hey-remodelerrank/review-meeting-15-minutes
 
 ---
+
+> **Oct 2026:** the pipeline files now live in the repo root, beside the website files
+> (the nested `remodelerrank/` folder below is gone). OpenPhone is paused. The correct
+> phone is 707-208-6399. See "Free upgrades (Oct 2026)" near the end.
 
 ## Two Separate Repos — Know Which One You Are In
 
@@ -129,7 +133,7 @@ this business" judgment call added to the lead-scoring prompt in `prompts.js`
 # Agency
 AGENCY_NAME=RemodelerRank
 AGENCY_EMAIL=hey@remodelerrank.com
-AGENCY_PHONE=9259409484
+AGENCY_PHONE=7072086399
 AGENCY_SITE=remodelerrank.com
 CALENDLY_URL=https://calendly.com/hey-remodelerrank/review-meeting-15-minutes
 
@@ -158,7 +162,7 @@ GMAIL_FROM=hey@remodelerrank.com
 # OpenPhone
 OPENPHONE_API_KEY=
 OPENPHONE_NUMBER_ID=PNkSJ6WM4F  # Jennifer's OpenPhone number - confirmed May 2026
-JENNIFER_PHONE=9259409484
+JENNIFER_PHONE=7072086399
 
 # App
 PORT=3000
@@ -515,3 +519,42 @@ Three phases:
 | Presence | $2,500 once | $497/mo | 3-month min, then month-to-month |
 | Active | $2,500 once | $897/mo | Most popular |
 | Growth | $2,500 once | $1,497/mo | Full domination |
+
+---
+
+## Free upgrades (Oct 2026, branch harvey-free-upgrades)
+
+Ideas ported from Harvey (github.com/ethanplusai/harvey, MIT). All $0 to run.
+
+- **site-signals.js**: website agency credit (footer "Website by"), Google Ads / Meta pixel,
+  tools (CallRail, Buildertrend, etc.), LocalBusiness schema, online booking, newest sitemap
+  date, emails from homepage or /contact, and a free email check (format + domain has a mail
+  server). Port 25 is blocked on a home connection, so mailboxes can't be confirmed; real
+  bounces are caught by tracking.js.
+- **Scoring is rule-based by default** (enricher.js `scoreWithRules` + `pickHook`), same rubric
+  as the prompt plus ads/schema/stale-site points; Score Reason is saved to the sheet.
+  `USE_CLAUDE_SCORING=true` in .env switches back to the paid Claude call.
+- **gmail.js `checkDraft`**: blocks drafts to undeliverable/bounced emails; warns on spammy
+  phrases, em dashes, emoji, unfilled merge fields, too many links or words.
+- **sequence.js: 5-email value sequence** replaces D0/D3/D7. 1 Google profile tips with what we
+  saw, 2 service pages has/missing, 3 two free Google tools + PageSpeed mobile score, 4 competitor
+  in the subject (map rank + top 3 from the same Outscraper search), 5 last email offering the
+  audit. Asks for replies, not clicks; no Calendly. Plain text + HTML twin; the HTML adds the
+  project photo strip (images/email/project-strip.jpg, built by scripts/email-strip.py) from
+  email 2 on. Footer has POSTAL_ADDRESS (CAN-SPAM) + reply "no" opt-out.
+- **Approval no longer builds the audit.** Approve = Gmail draft of email 1.
+- **tracking.js** (hourly 7am-7pm, or `npm run track`): fills Email 1-5 Sent from Gmail Sent,
+  drafts the next email when due (gaps 3/4/5/6 days), Bounced, Opted Out ("no", "unsubscribe"),
+  No Reply (7 days after email 5). Any other reply: Replied + audit built (Claude, cents) and
+  drafted as the answer in their thread, offering a free homepage mockup (mini-site skill).
+  Audits now save as view-only Google Docs (anyone with link). Needs gmail.readonly.
+- Sheet columns AK-AX added: Agency (Site Footer), Running Ads, Site Signals, Email Status,
+  Email Source, Follow-up Drafted, Score Reason, Search Query, Map Rank, Competitors,
+  GBP Details, Service Pages, Email 4 Sent, Email 5 Sent. W-Y renamed Email 1/2/3 Sent.
+- **The whole repo deploys to remodelerrank.com.** Internal docs, pipeline code, clients/,
+  skills/, templates/ etc. were publicly readable until the `404!` rules in `_redirects`.
+  New private files or folders must be added there too.
+- Sending domain + DNS checklist: SETUP-sending-and-dns.md.
+- OpenPhone paused: text drafts only show when OPENPHONE_API_KEY is set.
+- Only remaining costs: Outscraper (scraping), Apollo (optional, skipped without a key),
+  Claude API for the audit report on approved leads with score 6+.

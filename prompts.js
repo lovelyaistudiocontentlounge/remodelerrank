@@ -43,6 +43,9 @@ Sections:
 2. What it's costing them (1-2 sentences on the business impact)
 3. What good looks like (2-3 specific recommendations)
 
+If competitors and map_rank are in the lead data, compare this business with those
+top competitors (map rank, rating, review count) in section 1 or 2. Use only the numbers given.
+
 Tone: Peer, not salesperson. Direct. Specific to their business.
 Do not mention RemodelerRank by name in the report body.
 Do not use em dashes. Use plain hyphens or rewrite.
@@ -51,92 +54,6 @@ Lead data:
 ${JSON.stringify(leadData, null, 2)}`;
 }
 
-// ─── Static email templates ────────────────────────────────────────────────────
+// Outreach emails live in sequence.js.
 
-function firstNameFrom(ownerName) {
-  if (ownerName && ownerName.trim()) return ownerName.trim().split(' ')[0];
-  return 'there';
-}
-
-function emailD0(lead, auditUrl) {
-  const firstName = firstNameFrom(lead.owner_name);
-  const hook = lead.best_hook || `${lead.name} has some gaps in its web presence worth addressing.`;
-  const reportLine = auditUrl
-    ? `\nHere is the report when you are ready: ${auditUrl}\n`
-    : '';
-
-  return {
-    subject: `${lead.name} - quick question`,
-    body: `Hi ${firstName},
-
-Do you have capacity for a kitchen remodel right now, or are you booked out?
-
-I ask because I put together a quick audit of ${lead.name}'s web presence and found something worth sharing. ${hook}
-
-I put together a free report showing exactly what I found and what I'd fix. Worth a look?
-${reportLine}
-Jennifer
-RemodelerRank
-925-940-9484
-Book a call: ${config().CALENDLY_URL}`,
-  };
-}
-
-function emailD3(lead) {
-  const firstName = firstNameFrom(lead.owner_name);
-  return {
-    subject: `Re: ${lead.name} - quick question`,
-    body: `Hi ${firstName},
-
-Just bumping this up in case it got buried.
-
-The report is ready whenever you want it. Takes about 3 minutes to read and shows exactly where ${lead.name} is losing homeowners before they ever call.
-
-Jennifer
-925-940-9484
-Book a call: ${config().CALENDLY_URL}`,
-  };
-}
-
-function emailD7(lead) {
-  const firstName = firstNameFrom(lead.owner_name);
-  return {
-    subject: `Re: ${lead.name} - quick question`,
-    body: `Hi ${firstName},
-
-Last follow up from me.
-
-I work with a small number of Northern California remodelers at a time and wanted to give ${lead.name} first look before I move on. If timing is not right, no hard feelings at all.
-
-If it ever makes sense to talk, you know where to find me.
-
-Jennifer
-RemodelerRank
-925-940-9484
-Book a call: ${config().CALENDLY_URL}`,
-  };
-}
-
-function emailGeneric(lead) {
-  const firstName = firstNameFrom(lead.owner_name);
-  return {
-    subject: `${lead.name} - quick question`,
-    body: `Hi ${firstName},
-
-Do you have capacity for new projects right now, or are you booked out?
-
-I work with remodeling contractors in Northern California on their web presence and online lead generation. Wanted to reach out directly.
-
-Worth a quick call?
-
-Jennifer
-RemodelerRank
-925-940-9484
-Book a call: ${config().CALENDLY_URL}`,
-  };
-}
-
-// Lazy-load config to avoid circular dep issues
-function config() { return require('./config'); }
-
-module.exports = { scoringPrompt, reportPrompt, emailD0, emailD3, emailD7, emailGeneric };
+module.exports = { scoringPrompt, reportPrompt };

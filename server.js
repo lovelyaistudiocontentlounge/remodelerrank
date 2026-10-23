@@ -4,7 +4,6 @@ const path = require('path');
 const config = require('./config');
 const log = require('./logger');
 const { getApprovedLeads, updateLeadField } = require('./sheets');
-const { generateReport } = require('./reports');
 const { createDraft } = require('./gmail');
 const { sendText, textD0 } = require('./openphone');
 
@@ -29,7 +28,7 @@ async function readSheet() {
   const sheets = google.sheets({ version: 'v4', auth: getAuth() });
   const res = await sheets.spreadsheets.values.get({
     spreadsheetId: config.GOOGLE_SHEETS_ID,
-    range: `${config.SHEET_TAB_NAME}!A:AF`,
+    range: `${config.SHEET_TAB_NAME}!A:AZ`,
   });
   const [headerRow, ...rows] = res.data.values || [];
   if (!headerRow) return { rows: [], col: () => '' };
@@ -70,13 +69,24 @@ function rowToLead(row, col) {
     best_hook:             col(row, 'Best Hook'),
     findability_breakdown: col(row, 'Findability Breakdown'),
     status:                col(row, 'Status'),
-    email_d0_sent:         col(row, 'Email D0 Sent'),
-    email_d3_sent:         col(row, 'Email D3 Sent'),
-    email_d7_sent:         col(row, 'Email D7 Sent'),
+    email_1_sent:          col(row, 'Email 1 Sent', 'Email D0 Sent'),
+    email_2_sent:          col(row, 'Email 2 Sent', 'Email D3 Sent'),
+    email_3_sent:          col(row, 'Email 3 Sent', 'Email D7 Sent'),
+    email_4_sent:          col(row, 'Email 4 Sent'),
+    email_5_sent:          col(row, 'Email 5 Sent'),
+    followup_drafted:      col(row, 'Follow-up Drafted'),
+    audit_sent_url:        col(row, 'Audit URL'),
     audit_url:             col(row, 'Audit URL'),
     grader_generated:      col(row, 'Grader Generated'),
     notes:                 col(row, 'Notes'),
     place_id:              col(row, 'Place ID'),
+    reply_received:        col(row, 'Reply Received'),
+    agency:                col(row, 'Agency (Site Footer)'),
+    running_ads:           col(row, 'Running Ads'),
+    site_signals:          col(row, 'Site Signals'),
+    email_status:          col(row, 'Email Status'),
+    email_source:          col(row, 'Email Source'),
+    score_reason:          col(row, 'Score Reason'),
   };
 }
 
@@ -103,52 +113,45 @@ async function getNewLeads() {
   return leads;
 }
 
+// For the follow-up bar: sequence emails drafted today, and replies with an audit
+// drafted (mockup offered).
 async function getDueFollowUps() {
   const { rows, col } = await readSheet();
   const today = new Date().toISOString().slice(0, 10);
-  const dueD3 = [];
-  const dueD7 = [];
+  const drafted = [];
+  const replied = [];
 
   rows.forEach(row => {
     const lead = rowToLead(row, col);
-    if (lead.status !== 'Contacted') return;
-    if (lead.email_d0_sent && !lead.email_d3_sent) {
-      const diff = Math.floor((new Date(today) - new Date(lead.email_d0_sent)) / 86400000);
-      if (diff >= 3) dueD3.push(lead);
+    if (lead.status === 'Contacted') {
+      const m = (lead.followup_drafted || '').match(new RegExp(`E(\\d) ${today}`));
+      if (m) drafted.push({ name: lead.name, step: m[1] });
     }
-    if (lead.email_d3_sent && !lead.email_d7_sent) {
-      const diff = Math.floor((new Date(today) - new Date(lead.email_d3_sent)) / 86400000);
-      if (diff >= 4) dueD7.push(lead);
+    if (lead.status === 'Replied') {
+      replied.push({ name: lead.name, date: lead.reply_received, audit: !!lead.audit_sent_url });
     }
   });
 
-  return { dueD3, dueD7 };
+  replied.sort((a, b) => String(b.date).localeCompare(String(a.date)));
+  return { drafted, replied };
 }
 
 // ─── Approval handler ─────────────────────────────────────────────────────────
 
 async function handleApprove(lead, notes) {
   const score = Number(lead.lead_score) || 0;
-  let driveLink = null;
+  const driveLink = null;
   const warnings = [];
 
   if (notes) await updateLeadField(lead.place_id, 'notes', notes);
 
-  if (score >= 6) {
-    try {
-      const report = await generateReport(lead);
-      driveLink = report.driveLink;
-      await updateLeadField(lead.place_id, 'audit_url', driveLink);
-      await updateLeadField(lead.place_id, 'grader_generated', new Date().toISOString().slice(0, 10));
-    } catch (err) {
-      warnings.push(`Report generation failed: ${err.message}`);
-      log.error(`Report generation failed for ${lead.name}: ${err.message}`);
-    }
-  }
+  // The audit is now built when the lead replies (tracking.js), not at approval.
 
   if (score >= 4) {
     try {
-      await createDraft(lead, driveLink);
+      const draft = await createDraft(lead);
+      if (draft?.skipped) warnings.push(`No draft created. ${draft.warnings.join(' ')}`);
+      else if (draft?.warnings?.length) warnings.push(...draft.warnings);
     } catch (err) {
       warnings.push(`Draft creation failed: ${err.message}`);
       log.error(`Draft creation failed for ${lead.name}: ${err.message}`);
@@ -159,7 +162,7 @@ async function handleApprove(lead, notes) {
 
   // Prepare D0 text for HOT/WARM leads. Returned to client for manual review - never auto-sent.
   let textDraft = null;
-  if (score >= 6 && lead.phone) {
+  if (score >= 6 && lead.phone && config.OPENPHONE_API_KEY) {
     textDraft = { body: textD0(lead), phone: lead.phone };
   }
 
@@ -179,10 +182,10 @@ async function handleRequest(req, res) {
 
   // Static favicon assets served from the website repo root
   const faviconMap = {
-    '/favicon.ico':       { file: '../favicon.ico',          mime: 'image/x-icon' },
-    '/favicon.svg':       { file: '../favicon.svg',           mime: 'image/svg+xml' },
-    '/favicon-96x96.png': { file: '../favicon-96x96.png',    mime: 'image/png' },
-    '/apple-touch-icon.png': { file: '../apple-touch-icon.png', mime: 'image/png' },
+    '/favicon.ico':       { file: './favicon.ico',          mime: 'image/x-icon' },
+    '/favicon.svg':       { file: './favicon.svg',           mime: 'image/svg+xml' },
+    '/favicon-96x96.png': { file: './favicon-96x96.png',    mime: 'image/png' },
+    '/apple-touch-icon.png': { file: './apple-touch-icon.png', mime: 'image/png' },
   };
   if (faviconMap[url.pathname]) {
     const { file, mime } = faviconMap[url.pathname];
@@ -200,9 +203,9 @@ async function handleRequest(req, res) {
   if (req.method === 'GET' && url.pathname === '/api/leads') {
     try {
       const leads = await getNewLeads();
-      const { dueD3, dueD7 } = await getDueFollowUps();
+      const { drafted, replied } = await getDueFollowUps();
       res.writeHead(200, { 'Content-Type': 'application/json' });
-      res.end(JSON.stringify({ leads, dueD3, dueD7 }));
+      res.end(JSON.stringify({ leads, drafted, replied }));
     } catch (err) {
       res.writeHead(500, { 'Content-Type': 'application/json' });
       res.end(JSON.stringify({ error: err.message }));
@@ -616,7 +619,7 @@ async function init() {
     const data = await res.json();
     if (data.error) throw new Error(data.error);
     leads = data.leads;
-    renderFollowUps(data.dueD3, data.dueD7);
+    renderFollowUps(data.drafted || [], data.replied || []);
     updateStats();
     renderCard();
   } catch (err) {
@@ -652,25 +655,29 @@ function applySort() {
   renderCard();
 }
 
-function renderFollowUps(dueD3, dueD7) {
+function renderFollowUps(drafted, replied) {
   const bar = document.getElementById('followup-bar');
   const content = document.getElementById('followup-content');
-  if (!dueD3.length && !dueD7.length) return;
+  if (!drafted.length && !replied.length) return;
 
-  const total = dueD3.length + dueD7.length;
-  document.getElementById('followup-summary').textContent =
-    total + ' follow-up' + (total > 1 ? 's' : '') + ' due today';
+  const parts = [];
+  if (drafted.length) parts.push(drafted.length + ' email' + (drafted.length > 1 ? 's' : '') + ' drafted today');
+  if (replied.length) parts.push(replied.length + ' repl' + (replied.length > 1 ? 'ies' : 'y'));
+  document.getElementById('followup-summary').textContent = parts.join(', ');
   bar.classList.add('has-items');
 
   let html = '';
-  if (dueD3.length) {
-    html += '<div class="followup-section"><h4>Day 3 follow-ups (' + dueD3.length + ')</h4>';
-    dueD3.forEach(l => { html += '<div class="followup-item">' + l.name + ' - send D3 today</div>'; });
+  if (replied.length) {
+    html += '<div class="followup-section"><h4>Replied (' + replied.length + ')</h4>';
+    replied.forEach(l => {
+      html += '<div class="followup-item">' + escHtml(l.name) + ' - ' +
+        (l.audit ? 'audit reply in Gmail drafts, mockup offered' : 'answer by hand') + '</div>';
+    });
     html += '</div>';
   }
-  if (dueD7.length) {
-    html += '<div class="followup-section"><h4>Day 7 closes (' + dueD7.length + ')</h4>';
-    dueD7.forEach(l => { html += '<div class="followup-item">' + l.name + ' - last follow-up today</div>'; });
+  if (drafted.length) {
+    html += '<div class="followup-section"><h4>Drafted today (' + drafted.length + ')</h4>';
+    drafted.forEach(l => { html += '<div class="followup-item">' + escHtml(l.name) + ' - email ' + l.step + ' is in Gmail drafts</div>'; });
     html += '</div>';
   }
   content.innerHTML = html;
@@ -732,7 +739,12 @@ function renderCard() {
         <div class="data-item"><label>Rating</label><div class="val">\${lead.rating ? lead.rating + ' (' + lead.review_count + ' reviews)' : 'N/A'}</div></div>
         <div class="data-item"><label>Portfolio Buried</label><div class="val">\${lead.portfolio_buried === 'true' || lead.portfolio_buried === true ? 'Yes' : 'No'}</div></div>
         <div class="data-item"><label>Owner</label><div class="val">\${escHtml(lead.owner_name || 'Unknown')}</div></div>
+        <div class="data-item"><label>Email Check</label><div class="val">\${escHtml(lead.email_status || 'N/A')}\${lead.email_source ? ' (' + escHtml(lead.email_source) + ')' : ''}</div></div>
+        <div class="data-item"><label>Running Ads</label><div class="val">\${escHtml(lead.running_ads || 'None seen')}</div></div>
+        <div class="data-item"><label>Agency</label><div class="val">\${escHtml(lead.agency || 'None credited')}</div></div>
       </div>
+      \${lead.site_signals ? '<div class="biz-location" style="margin-top:8px">' + escHtml(lead.site_signals) + '</div>' : ''}
+      \${lead.score_reason ? '<div class="biz-location" style="margin-top:4px">Score: ' + escHtml(lead.score_reason) + '</div>' : ''}
 
       <hr class="divider">
 

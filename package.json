@@ -8,7 +8,8 @@
     "morning": "node server.js",
     "scrape": "node index.js",
     "check-approvals": "node index.js --check-approvals",
-    "schedule": "node index.js --schedule"
+    "schedule": "node index.js --schedule",
+    "track": "node tracking.js"
   },
   "repository": {
     "type": "git",

@@ -1,7 +1,8 @@
 const { google } = require('googleapis');
 const config = require('./config');
 
-// Column order A-AJ (36 columns) — must match header exactly
+// Column order A-AX (50 columns), must match header exactly. AK-AX added Oct 2026;
+// W-Y renamed from Email D0/D3/D7 Sent to Email 1/2/3 Sent for the 5-email sequence.
 const COLUMNS = [
   'date_added',            // A
   'lead_score',            // B
@@ -25,9 +26,9 @@ const COLUMNS = [
   'best_hook',             // T
   'findability_breakdown', // U
   'status',                // V
-  'email_d0_sent',         // W
-  'email_d3_sent',         // X
-  'email_d7_sent',         // Y
+  'email_1_sent',          // W
+  'email_2_sent',          // X
+  'email_3_sent',          // Y
   'text_d0_sent',          // Z
   'text_d4_sent',          // AA
   'reply_received',        // AB
@@ -39,6 +40,20 @@ const COLUMNS = [
   'houzz_url',             // AH
   'bbb_url',               // AI
   'buildzoom_url',         // AJ
+  'agency',                // AK
+  'running_ads',           // AL
+  'site_signals',          // AM
+  'email_status',          // AN
+  'email_source',          // AO
+  'followup_drafted',      // AP
+  'score_reason',          // AQ
+  'search_query',          // AR
+  'map_rank',              // AS
+  'competitors',           // AT
+  'gbp_details',           // AU
+  'service_pages',         // AV
+  'email_4_sent',          // AW
+  'email_5_sent',          // AX
 ];
 
 const HEADER_ROW = [
@@ -48,15 +63,19 @@ const HEADER_ROW = [
   'Google Rating', 'Review Count', 'GBP Score',
   'CSLB License', 'License Status', 'Portfolio Buried',
   'Best Hook', 'Findability Breakdown', 'Status',
-  'Email D0 Sent', 'Email D3 Sent', 'Email D7 Sent',
+  'Email 1 Sent', 'Email 2 Sent', 'Email 3 Sent',
   'Text D0 Sent', 'Text D4 Sent', 'Reply Received',
   'Audit URL', 'Grader Generated', 'Notes', 'Place ID',
   'Yelp URL', 'Houzz URL', 'BBB URL', 'BuildZoom URL',
+  'Agency (Site Footer)', 'Running Ads', 'Site Signals',
+  'Email Status', 'Email Source', 'Follow-up Drafted', 'Score Reason',
+  'Search Query', 'Map Rank', 'Competitors', 'GBP Details', 'Service Pages',
+  'Email 4 Sent', 'Email 5 Sent',
 ];
 
-const LAST_COL = 'AJ';
+const LAST_COL = 'AX';
 const PLACE_ID_COL = 'AF';
-const NUMERIC_COLS = new Set(['lead_score', 'findability_score', 'rating', 'review_count', 'gbp_score', 'photo_count']);
+const NUMERIC_COLS = new Set(['lead_score', 'findability_score', 'rating', 'review_count', 'gbp_score', 'photo_count', 'map_rank']);
 
 function getAuth() {
   const auth = new google.auth.OAuth2(
@@ -86,12 +105,35 @@ async function ensureHeader() {
   }
 }
 
+// Short readable summary of the free website checks for one sheet cell.
+function siteSignalsText(lead) {
+  if (!lead.website || lead.website_platform === 'Unknown') return '';
+  const parts = [
+    lead.has_local_schema ? 'business schema' : 'no business schema',
+    lead.has_online_booking ? 'online booking' : 'no online booking',
+  ];
+  if (lead.newest_update) parts.push(`last updated ${lead.newest_update}`);
+  if (lead.site_tools) parts.push(lead.site_tools);
+  return parts.join('; ');
+}
+
 function leadToRow(lead) {
   const today = new Date().toISOString().slice(0, 10);
   return COLUMNS.map(col => {
     if (col === 'date_added') return today;
     if (col === 'status') return lead.status || 'New';
     if (col === 'email_found') return lead.email ? true : false;
+    if (col === 'running_ads' && lead.running_ads === undefined) {
+      return [lead.running_google_ads && 'Google', lead.running_meta_ads && 'Meta'].filter(Boolean).join(', ');
+    }
+    if (col === 'site_signals' && lead.site_signals === undefined) return siteSignalsText(lead);
+    if (col === 'competitors' && Array.isArray(lead.competitors)) return JSON.stringify(lead.competitors);
+    if (col === 'gbp_details' && lead.gbp_details === undefined && lead.place_id && !String(lead.place_id).startsWith('MANUAL_')) {
+      return JSON.stringify({
+        has_description: !!lead.description, has_hours: !!lead.has_hours,
+        photo_count: lead.photo_count || 0, categories: lead.types || '',
+      });
+    }
     if (col === 'findability_breakdown') {
       const v = lead.findability_breakdown;
       return v ? JSON.stringify(v) : '';
@@ -131,6 +173,10 @@ async function getExistingPlaceIds() {
 
 // Returns leads where Status (col V) = "Approved"
 async function getApprovedLeads() {
+  return getLeadsByStatus('Approved');
+}
+
+async function getLeadsByStatus(status) {
   const sheets = getSheets();
   const res = await sheets.spreadsheets.values.get({
     spreadsheetId: config.GOOGLE_SHEETS_ID,
@@ -139,7 +185,7 @@ async function getApprovedLeads() {
   const [, ...rows] = res.data.values || [];
   return rows
     .map(row => Object.fromEntries(COLUMNS.map((col, i) => [col, row[i] || ''])))
-    .filter(lead => lead.status === 'Approved');
+    .filter(lead => lead.status === status);
 }
 
 // Update a single cell for a lead row looked up by place_id.
@@ -262,6 +308,6 @@ if (require.main === module) {
 }
 
 module.exports = {
-  appendLeads, writeTestRow, getExistingPlaceIds, getApprovedLeads,
+  appendLeads, writeTestRow, getExistingPlaceIds, getApprovedLeads, getLeadsByStatus,
   ensureHeader, applyConditionalFormatting, updateLeadField, COLUMNS,
 };

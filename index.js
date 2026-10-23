@@ -7,8 +7,8 @@ const { searchOutscraper, normaliseRecord, buildQuery } = require('./scraper');
 const { filterNew, markSeen, pickCombinations, markQueryRan } = require('./database');
 const { appendLeads, getApprovedLeads, updateLeadField } = require('./sheets');
 const { enrichBatch } = require('./enricher');
-const { generateReport } = require('./reports');
 const { createDraft } = require('./gmail');
+const { trackOutreach } = require('./tracking');
 
 const LAST_SCRAPE_FILE = path.join(__dirname, '.last-scrape');
 
@@ -43,7 +43,15 @@ async function runNightlyScrape() {
         continue;
       }
 
-      const records = raw.map(normaliseRecord);
+      // Outscraper returns results in Google Maps order, so the index is the map rank.
+      // Every lead keeps the top 3 other businesses from the same search for email 4.
+      const records = raw.map(normaliseRecord).map((r, i) => ({ ...r, map_rank: i + 1, search_query: query }));
+      for (const r of records) {
+        r.competitors = records
+          .filter(o => o.place_id !== r.place_id && o.name)
+          .slice(0, 3)
+          .map(o => ({ name: o.name, rank: o.map_rank, rating: o.rating, reviews: o.review_count }));
+      }
       const newRecords = filterNew(records);
       log.info(`${records.length} results, ${newRecords.length} new after dedup`);
 
@@ -98,19 +106,10 @@ async function checkApprovals() {
       log.info(`Processing: ${lead.name} (score ${score})`);
 
       try {
-        let driveLink = null;
-
-        if (score >= 6) {
-          const report = await generateReport(lead);
-          driveLink = report.driveLink;
-          log.info(`Report uploaded: ${driveLink}`);
-          await updateLeadField(lead.place_id, 'grader_generated', new Date().toISOString().slice(0, 10));
-          await updateLeadField(lead.place_id, 'audit_url', driveLink);
-        }
-
         if (score >= 4) {
-          const draft = await createDraft(lead, driveLink);
-          if (draft) log.info(`Draft created: "${draft.subject}"`);
+          const draft = await createDraft(lead);
+          if (draft?.skipped) log.warn(`Draft skipped for ${lead.name}: ${draft.warnings.join(' ')}`);
+          else if (draft) log.info(`Draft created: "${draft.subject}"${draft.warnings.length ? ' (check: ' + draft.warnings.join(' ') + ')' : ''}`);
         }
 
         await updateLeadField(lead.place_id, 'status', 'Contacted');
@@ -156,6 +155,9 @@ function startScheduler() {
   cron.schedule('*/15 7-19 * * *', checkApprovals);
   log.info('Scheduled: approval watcher every 15min (7am-7pm)');
 
+  cron.schedule('5 7-19 * * *', trackOutreach);
+  log.info('Scheduled: Gmail reply/bounce/follow-up tracking hourly (7am-7pm)');
+
   log.info('Scheduler running. Press Ctrl+C to stop.');
 
   // Check on every startup whether last night's scrape was missed
@@ -168,6 +170,8 @@ if (require.main === module) {
   const arg = process.argv[2];
   if (arg === '--schedule') {
     startScheduler();
+  } else if (arg === '--track') {
+    trackOutreach().catch(err => { log.error(err.message); process.exit(1); });
   } else if (arg === '--check-approvals') {
     checkApprovals().catch(err => { log.error(err.message); process.exit(1); });
   } else {

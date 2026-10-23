@@ -188,7 +188,7 @@ function buildHTML(lead, auditText) {
 </div>
 
 <div class="footer">
-  RemodelerRank &middot; hey@remodelerrank.com &middot; 925-940-9484 &middot; Confidential
+  RemodelerRank &middot; hey@remodelerrank.com &middot; 707-208-6399 &middot; Confidential
 </div>
 
 </body>
@@ -203,23 +203,26 @@ function getAuth() {
   return auth;
 }
 
+// Saved as a Google Doc (Drive converts the HTML) so prospects see a formatted page,
+// not HTML source, and shared view-only with anyone who has the link.
 async function uploadToDrive(htmlContent, filename) {
   const drive = google.drive({ version: 'v3', auth: getAuth() });
   const readable = Readable.from(Buffer.from(htmlContent, 'utf8'));
   const res = await drive.files.create({
     requestBody: {
-      name: filename,
-      mimeType: 'text/html',
+      name: filename.replace(/\.html$/, ''),
+      mimeType: 'application/vnd.google-apps.document',
       ...(config.REPORTS_DRIVE_FOLDER_ID && { parents: [config.REPORTS_DRIVE_FOLDER_ID] }),
     },
     media: { mimeType: 'text/html', body: readable },
     fields: 'id, webViewLink',
   });
+  await drive.permissions.create({
+    fileId: res.data.id,
+    requestBody: { role: 'reader', type: 'anyone' },
+  });
   return { fileId: res.data.id, driveLink: res.data.webViewLink };
 }
-
-// ─── Main entry ───────────────────────────────────────────────────────────────
-
 async function generateReport(lead) {
   const auditText = await generateAuditContent(lead);
   const html = buildHTML(lead, auditText);
