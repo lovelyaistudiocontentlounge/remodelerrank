@@ -57,7 +57,7 @@ const BANNED_PHRASES = [
   'i wanted to reach out', 'just circling back', 'touching base', 'game-changer', 'game changer',
   'revolutionize', 'unlock your', 'supercharge',
 ];
-const UNDELIVERABLE = new Set(['invalid format', 'no mail server', 'bounced']);
+const UNDELIVERABLE = new Set(['invalid format', 'no mail server', 'bounced', 'invalid']);
 const MAX_LINKS = 2;
 const MAX_WORDS = 220;
 

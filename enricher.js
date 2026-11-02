@@ -55,7 +55,7 @@ async function fetchPage(url, timeout = 8000) {
   } catch { return ''; }
 }
 
-async function analyseWebsite(url) {
+async function analyseWebsite(url, trade = 'remodeler') {
   if (!url) return { ...EMPTY_SITE, website_platform: 'None' };
 
   try {
@@ -116,7 +116,7 @@ async function analyseWebsite(url) {
       has_online_booking: signals.any(html, signals.BOOKING_HINTS),
       newest_update: fresh ? fresh.newest : '',
       content_age_days: fresh ? fresh.days : null,
-      service_pages: signals.servicePagesText(signals.detectServicePages(html, host)),
+      service_pages: signals.servicePagesText(signals.detectServicePages(html, host, trade)),
     };
   } catch {
     return { ...EMPTY_SITE, website_platform: 'Unknown' };
@@ -181,7 +181,9 @@ async function scoreFindability(lead) {
 
   // GBP: place_id proves the listing exists on Google Maps; every Outscraper result has one.
   // rating > 0 was wrong: a new or unreviewed business still has a GBP.
-  checks.gbp_claimed = !!(lead.place_id || lead.business_status === 'OPERATIONAL');
+  // Imported or hand-added leads (IMPORT_/MANUAL_ ids) have no Google listing on record.
+  const realPlace = lead.place_id && !/^(IMPORT|MANUAL)_/.test(lead.place_id);
+  checks.gbp_claimed = !!(realPlace || lead.business_status === 'OPERATIONAL');
   checks.gbp_complete = (lead.review_count >= 5 && lead.has_hours && lead.photo_count > 0);
 
   // Lightweight checks via platform search pages.
@@ -324,12 +326,18 @@ function scoreWithRules(lead) {
   const reviews = Number(lead.review_count) || 0;
   const rating = Number(lead.rating) || 0;
 
-  if (!lead.website) { score += 3; reasons.push('no website'); }
+  // Imported without a website on the list: unknown, not "no website".
+  const siteUnknown = !lead.website && lead.google_checked === false;
+  if (siteUnknown) reasons.push('website not known');
+  else if (!lead.website) { score += 3; reasons.push('no website'); }
   else if (WEAK_PLATFORMS.has(lead.website_platform)) { score += 2; reasons.push(`${lead.website_platform} site`); }
-  if (reviews < 20) { score += 2; reasons.push(`${reviews} reviews`); }
-  if (Number(lead.gbp_score) < 6) { score += 2; reasons.push(`Google profile ${lead.gbp_score}/10`); }
+  // Leads imported without Google Maps data: don't count unknown reviews as zero.
+  const googleKnown = lead.google_checked !== false;
+  if (!googleKnown) reasons.push('Google profile not checked yet');
+  if (googleKnown && reviews < 20) { score += 2; reasons.push(`${reviews} reviews`); }
+  if (googleKnown && Number(lead.gbp_score) < 6) { score += 2; reasons.push(`Google profile ${lead.gbp_score}/10`); }
   if (config.PRIME_CITIES.some(c => (lead.city || '').toLowerCase() === c.toLowerCase())) { score += 2; reasons.push(`prime city (${lead.city})`); }
-  if (rating >= 3.5 && rating <= 4.5) { score += 1; reasons.push(`${rating} rating, room to improve`); }
+  if (googleKnown && rating >= 3.5 && rating <= 4.5) { score += 1; reasons.push(`${rating} rating, room to improve`); }
   if (lead.running_google_ads || lead.running_meta_ads) { score += 1; reasons.push('already paying for ads'); }
   if (lead.website && lead.website_platform !== 'Unknown' && !lead.has_local_schema) { score += 1; reasons.push('no business schema for Google/AI search'); }
   if (lead.content_age_days !== null && lead.content_age_days !== undefined && lead.content_age_days > 365) { score += 1; reasons.push('site not updated in over a year'); }
@@ -350,6 +358,8 @@ function pickHook(lead) {
   const city = lead.city || 'your area';
   const month = d => new Date(d).toLocaleDateString('en-US', { month: 'long', year: 'numeric', timeZone: 'UTC' });
 
+  const googleKnown = lead.google_checked !== false;
+  if (!lead.website && !googleKnown) return '';
   if (!lead.website && reviews > 0) {
     return `${lead.name} has ${reviews} Google reviews but no website, so homeowners who want to see your work before calling have nowhere to go.`;
   }
@@ -367,7 +377,7 @@ function pickHook(lead) {
   if (siteRead && !lead.has_local_schema) {
     return `Your site is missing the behind-the-scenes business info that Google and ChatGPT read when they recommend remodelers in ${city}.`;
   }
-  if (reviews < 20) {
+  if (googleKnown && reviews < 20) {
     return `${lead.name} has ${reviews} Google reviews, which is light for a contractor homeowners are trusting with a five-figure project.`;
   }
   const year = Number(lead.footer_year);
@@ -397,11 +407,12 @@ async function scoreWithClaude(lead) {
 
 // ─── Main enrichLead ──────────────────────────────────────────────────────────
 
-async function enrichLead(lead) {
+// opts.skipApollo: imported lists already carry contacts, and Apollo uses paid credits.
+async function enrichLead(lead, opts = {}) {
   const [websiteData, cslbData, apolloData, findabilityData] = await Promise.all([
-    analyseWebsite(lead.website),
+    analyseWebsite(lead.website, signals.tradeOf(lead)),
     checkCSLB(lead.name),
-    enrichWithApollo(lead.website),
+    opts.skipApollo ? { owner_name: '', email: '' } : enrichWithApollo(lead.website),
     scoreFindability(lead),
   ]);
 
@@ -414,11 +425,12 @@ async function enrichLead(lead) {
     ...cslbData,
     ...findabilityData,
     email:      lead.email || apolloData.email || websiteData.scraped_email || '',
-    owner_name: apolloData.owner_name || '',
+    owner_name: lead.owner_name || apolloData.owner_name || '',
     email_found: !!(lead.email || apolloData.email || websiteData.scraped_email),
-    email_source: lead.email ? 'google' : apolloData.email ? 'apollo' : websiteData.scraped_email ? 'website' : '',
+    email_source: lead.email_source || (lead.email ? 'google' : apolloData.email ? 'apollo' : websiteData.scraped_email ? 'website' : ''),
   };
-  enriched.email_status = await signals.checkEmail(enriched.email);
+  // Keep a status the source list already verified (e.g. Outscraper's email validator).
+  enriched.email_status = (lead.email && lead.email_status) || await signals.checkEmail(enriched.email);
 
   if (enriched.license_status === 'Expired' || enriched.license_status === 'Inactive') {
     return { ...enriched, lead_score: 0, priority: 'cold', score_reason: 'CSLB license expired or inactive. Do not contact.', best_hook: '' };

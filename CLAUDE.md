@@ -555,6 +555,14 @@ Ideas ported from Harvey (github.com/ethanplusai/harvey, MIT). All $0 to run.
   skills/, templates/ etc. were publicly readable until the `404!` rules in `_redirects`.
   New private files or folders must be added there too.
 - Sending domain + DNS checklist: SETUP-sending-and-dns.md.
+- **Trades** (site-signals.js `TRADES`, `tradeOf`): cabinet/woodwork/millwork shops get their own
+  service-page list and search wording in the emails; everyone else is a remodeler.
+- **import-leads.js** imports your own lists (JSON, `--dry-run` first). Existing rows only gain a
+  blank owner name or a better verified email; new rows get the free checks and score. Skips
+  anyone with a folder in clients/ or work/. Leads with no Google data carry
+  `google_checked: false`, so unknown reviews/website never count as zero/none.
+- Never import Cimino's accounts (check names against the Zoho export first). Nov 2 2026:
+  18 cabinet shops on Jennifer's April lists matched Zoho and were held back.
 - OpenPhone paused: text drafts only show when OPENPHONE_API_KEY is set.
 - Only remaining costs: Outscraper (scraping), Apollo (optional, skipped without a key),
   Claude API for the audit report on approved leads with score 6+.

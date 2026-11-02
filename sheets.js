@@ -128,7 +128,7 @@ function leadToRow(lead) {
     }
     if (col === 'site_signals' && lead.site_signals === undefined) return siteSignalsText(lead);
     if (col === 'competitors' && Array.isArray(lead.competitors)) return JSON.stringify(lead.competitors);
-    if (col === 'gbp_details' && lead.gbp_details === undefined && lead.place_id && !String(lead.place_id).startsWith('MANUAL_')) {
+    if (col === 'gbp_details' && lead.gbp_details === undefined && lead.place_id && !/^(MANUAL|IMPORT)_/.test(String(lead.place_id))) {
       return JSON.stringify({
         has_description: !!lead.description, has_hours: !!lead.has_hours,
         photo_count: lead.photo_count || 0, categories: lead.types || '',
@@ -309,5 +309,6 @@ if (require.main === module) {
 
 module.exports = {
   appendLeads, writeTestRow, getExistingPlaceIds, getApprovedLeads, getLeadsByStatus,
+  getSheets, HEADER_ROW,
   ensureHeader, applyConditionalFormatting, updateLeadField, COLUMNS,
 };

@@ -87,6 +87,11 @@ function rowToLead(row, col) {
     email_status:          col(row, 'Email Status'),
     email_source:          col(row, 'Email Source'),
     score_reason:          col(row, 'Score Reason'),
+    search_query:          col(row, 'Search Query'),
+    map_rank:              col(row, 'Map Rank'),
+    competitors:           col(row, 'Competitors'),
+    gbp_details:           col(row, 'GBP Details'),
+    service_pages:         col(row, 'Service Pages'),
   };
 }
 

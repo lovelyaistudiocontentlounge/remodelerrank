@@ -161,7 +161,39 @@ const CORE_SERVICES = {
   'Whole-home remodels': /whole[- ](home|house)|full[- ](home|house)/i,
 };
 
-function detectServicePages(html, siteHost) {
+// ─── Trades ──────────────────────────────────────────────────────────────────
+// The pipeline started with remodelers; cabinet shops and millwork shops get their
+// own service list and search wording so the emails fit their business.
+const TRADES = {
+  remodeler: {
+    label: 'remodelers',
+    searches: ['kitchen remodel', 'ADU builder'],
+    categoryRe: /remodel/i,
+    categoryHint: '"Kitchen remodeler" and "Bathroom remodeler"',
+    services: CORE_SERVICES,
+  },
+  cabinet: {
+    label: 'cabinet shops',
+    searches: ['custom cabinets', 'kitchen cabinets'],
+    categoryRe: /cabinet|woodwork|millwork/i,
+    categoryHint: '"Cabinet maker" and "Kitchen remodeler"',
+    services: {
+      'Kitchen cabinets': /kitchen/i,
+      'Bathroom vanities': /bath|vanit/i,
+      'Built-ins': /built[- ]?in|entertainment|wall[- ]unit|librar/i,
+      'Closets and pantries': /closet|pantr|wardrobe/i,
+      'Home offices': /office/i,
+    },
+  },
+};
+
+// Cabinet, woodwork and millwork shops by name, notes or Google category.
+function tradeOf(lead) {
+  const text = [lead.name, lead.notes, lead.types, lead.gbp_details].filter(Boolean).join(' ');
+  return /cabinet|woodwork|millwork|wood products/i.test(text) ? 'cabinet' : 'remodeler';
+}
+
+function detectServicePages(html, siteHost, trade = 'remodeler') {
   const own = (siteHost || '').replace(/^www\./, '');
   const links = [];
   for (const m of html.matchAll(/<a\b[^>]*href=["']([^"'#]+)["'][^>]*>([\s\S]*?)<\/a>/gi)) {
@@ -172,7 +204,7 @@ function detectServicePages(html, siteHost) {
   }
   const has = [];
   const missing = [];
-  for (const [name, re] of Object.entries(CORE_SERVICES)) (links.some(l => re.test(l)) ? has : missing).push(name);
+  for (const [name, re] of Object.entries(TRADES[trade].services)) (links.some(l => re.test(l)) ? has : missing).push(name);
   return { has, missing };
 }
 
@@ -189,7 +221,7 @@ function parseServicePages(text) {
 }
 
 module.exports = {
-  detectServicePages, servicePagesText, parseServicePages, CORE_SERVICES,
+  detectServicePages, servicePagesText, parseServicePages, CORE_SERVICES, TRADES, tradeOf,
   stripCode, detectAgency, detectTools, detectSchema, newestLastmod,
   extractEmails, checkEmail, any, GOOGLE_ADS, META_PIXEL, BOOKING_HINTS,
 };

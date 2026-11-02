@@ -9,7 +9,7 @@
 //   5. Last email: offer the free audit, no call needed
 
 const config = require('./config');
-const { parseServicePages } = require('./site-signals');
+const { parseServicePages, TRADES, tradeOf } = require('./site-signals');
 
 // Days to wait after the previous email was sent before drafting the next one.
 const GAPS = { 2: 3, 3: 4, 4: 5, 5: 6 };
@@ -98,8 +98,10 @@ function assemble(step, subject, main, { footer = true } = {}) {
 // ─── Email 1: Google profile ─────────────────────────────────────────────────
 
 function email1(lead) {
+  const trade = TRADES[tradeOf(lead)];
   const gbp = parseJSON(lead.gbp_details, null);
   const reviews = Number(lead.review_count) || 0;
+  const reviewsKnown = ![undefined, null, ''].includes(lead.review_count);
   const rating = lead.rating;
   const items = [];
 
@@ -119,22 +121,26 @@ function email1(lead) {
     items.push('Photos: add a few new project photos every month.');
   }
 
-  items.push(reviews
-    ? `Reviews: ${reviews} at ${rating} stars. Ask every client the week you wrap, with a direct review link.`
-    : 'Reviews: none yet. Ask every client the week you wrap, with a direct review link.');
+  if (!reviewsKnown) {
+    items.push('Reviews: ask every client the week you wrap, with a direct review link.');
+  } else {
+    items.push(reviews
+      ? `Reviews: ${reviews} at ${rating} stars. Ask every client the week you wrap, with a direct review link.`
+      : 'Reviews: none yet. Ask every client the week you wrap, with a direct review link.');
+  }
 
   const cats = gbp && gbp.categories ? String(gbp.categories) : '';
-  if (/remodel/i.test(cats)) {
-    items.push('Categories: yours include remodeling, good. Add every service you want to be found for.');
+  if (trade.categoryRe.test(cats)) {
+    items.push('Categories: yours already match what you do, good. Add every service you want to be found for.');
   } else if (cats) {
-    items.push(`Categories: yours show "${cats.split(',')[0].trim()}". Adding "Kitchen remodeler" and "Bathroom remodeler" helps you show up for those searches.`);
+    items.push(`Categories: yours show "${cats.split(',')[0].trim()}". Adding ${trade.categoryHint} helps you show up for those searches.`);
   } else {
-    items.push('Categories: add a secondary category for each service, like "Kitchen remodeler."');
+    items.push(`Categories: add a secondary category for each service, like ${trade.categoryHint.split(' and ')[0]}.`);
   }
 
   const main = `Hi ${firstName(lead)},
 
-I help Bay Area remodelers get found online, so I look at a lot of Google profiles. Here are 5 things worth checking on ${shortName(lead.name)}'s, ${gbp ? 'with what I saw' : 'in order of impact'}:
+I help Bay Area ${trade.label} get found online, so I look at a lot of Google profiles. Here are 5 things worth checking on ${shortName(lead.name)}'s, ${gbp ? 'with what I saw' : 'in order of impact'}:
 
 ${items.map((t, i) => `${i + 1}. ${t}`).join('\n')}
 
@@ -146,27 +152,32 @@ Each one takes under 10 minutes. If you want the step-by-step for any of them, j
 // ─── Email 2: Service pages ──────────────────────────────────────────────────
 
 function email2(lead) {
+  const trade = TRADES[tradeOf(lead)];
   const city = lead.city || 'your city';
   const domain = domainOf(lead);
   const pages = parseServicePages(lead.service_pages);
-  const allServices = 'kitchen remodeling, bathroom remodeling, ADUs, room additions and whole-home remodels';
+  const allServices = listServices(Object.keys(trade.services));
   let finding;
 
-  if (!lead.website) {
+  // Imported leads with no site on record: we don't know, so don't say they have none.
+  const siteUnknown = !lead.website && /not checked/i.test(lead.score_reason || '');
+  if (siteUnknown) {
+    finding = `Worth checking on your site: do you have a separate page for each of these? ${allServices.charAt(0).toUpperCase() + allServices.slice(1)}.`;
+  } else if (!lead.website) {
     finding = `${shortName(lead.name)} doesn't have a website yet. When you build one, start with a page for each service you offer: ${allServices}.`;
   } else if (pages && pages.missing.length && pages.has.length) {
     finding = `On ${domain} I found pages for ${listServices(pages.has)}. I didn't find pages for ${listServices(pages.missing)}. If you do that work, a page for each one is one of the highest-value things you can add.`;
   } else if (pages && pages.missing.length) {
     finding = `On ${domain} I didn't find separate pages for ${listServices(pages.missing)}. If you do that work, a page for each one is one of the highest-value things you can add.`;
   } else if (pages) {
-    finding = `${domain} already has a page for each core service, which puts you ahead of most remodelers. Next step: add the cities you serve and two or three real project photos to each page.`;
+    finding = `${domain} already has a page for each core service, which puts you ahead of most ${trade.label}. Next step: add the cities you serve and two or three real project photos to each page.`;
   } else {
     finding = `Worth checking on ${domain || 'your site'}: do you have a separate page for each of these? ${allServices.charAt(0).toUpperCase() + allServices.slice(1)}.`;
   }
 
   const main = `Hi ${firstName(lead)},
 
-Another free tip. Homeowners don't search for "contractor." They search "kitchen remodel ${city}" or "ADU builder ${city}," and Google tends to show a page that matches the search over a general Services page.
+Another free tip. Homeowners don't search for a company type. They search "${trade.searches[0]} ${city}" or "${trade.searches[1]} ${city}," and Google tends to show a page that matches the search over a general Services page.
 
 ${finding}
 
@@ -186,7 +197,7 @@ function email3(lead, { mobileScore } = {}) {
 
 A free tool you already have: the Performance tab in your Google Business Profile. Search "${shortName(lead.name)}" on Google while signed in and click Performance. It shows how many people found you, how many called, and which searches they used.
 
-Check the searches list. If people find you by your name but not by "kitchen remodel ${lead.city || 'near me'}," that's the gap a website closes.
+Check the searches list. If people find you by your name but not by "${TRADES[tradeOf(lead)].searches[0]} ${lead.city || 'near me'}," that's the gap ${/not checked/i.test(lead.score_reason || '') ? 'worth closing first' : 'a website closes'}.
 
 If any of it is confusing, reply and I'll walk you through it.`;
     return assemble(3, `a free Google tool for ${shortName(lead.name)}`, main);
@@ -243,7 +254,7 @@ ${comps.map(c => `${c.rank}. ${shortName(c.name)}${stars(c)}`).join('\n')}`;
 ${comps.map(c => `${c.rank}. ${shortName(c.name)}${stars(c)}`).join('\n')}`;
   } else {
     subject = `who's showing up ahead of ${biz}?`;
-    finding = `Try this: open a private browser window and search Google Maps for "kitchen remodel ${lead.city || 'near me'}." Note the top 3 and where ${biz} lands.`;
+    finding = `Try this: open a private browser window and search Google Maps for "${TRADES[tradeOf(lead)].searches[0]} ${lead.city || 'near me'}." Note the top 3 and where ${biz} lands.`;
   }
 
   const main = `Hi ${firstName(lead)},
@@ -278,7 +289,7 @@ function auditReply(lead, auditUrl) {
 
 Here is the full audit for ${shortName(lead.name)}: ${auditUrl}
 
-It covers your Google profile, your site and how you compare with the top remodelers in ${lead.city || 'your area'}, plus what I would fix first.
+It covers your Google profile, your site and how you compare with the top ${TRADES[tradeOf(lead)].label} in ${lead.city || 'your area'}, plus what I would fix first.
 
 If it's useful, I can also mock up what your homepage could look like with your own project photos. No charge. Want me to?`;
   const { body, html } = assemble(6, '', main, { footer: false });
