@@ -1,0 +1,53 @@
+<!--meta {
+  "title": "Start a Project | DNA Construction Services, Vacaville",
+  "description": "Tell Dave about your kitchen, bathroom or room addition. A few questions about the room, budget and timing, and he calls or texts you back.",
+  "crumbs": [["start-a-project.html", "Start a Project"]]
+} -->
+<section class="sec" style="padding-top:40px" data-job="The main conversion. Asks budget and timing up front so the leads Dave gets are worth calling back, and texts him the moment one comes in.">
+  <div class="wrap split">
+    <div class="rv">
+      <span class="dim l">Start a project</span>
+      <h1 style="font-size:clamp(36px,4.6vw,56px)">Tell Dave about your project.</h1>
+      <p class="lede">A few quick questions. Dave reads every one himself and calls or texts you back within [1 BUSINESS DAY].</p>
+      <ul class="checks" style="grid-template-columns:1fr;margin-top:28px">
+        <li>No sales team. You hear from Dave.</li>
+        <li>Booked about three months out. Next open start: <b data-next-open>spring 2027</b></li>
+        <li>Honest answer if we are not the right fit</li>
+      </ul>
+      <div class="cal" style="margin-top:30px"><div class="cal-h">Project starts <span>Sample</span></div><div class="cal-g" data-cal></div></div>
+    </div>
+    <div class="rv">
+      <form class="start" novalidate>
+        <fieldset><legend>What are you planning?</legend><div class="opts">
+          <label><input type="radio" name="type" value="kitchen" required><span>Kitchen</span></label>
+          <label><input type="radio" name="type" value="bath"><span>Bathroom</span></label>
+          <label><input type="radio" name="type" value="addition"><span>Room addition</span></label>
+          <label><input type="radio" name="type" value="other"><span>Something else</span></label>
+        </div></fieldset>
+        <fieldset><legend>Rough budget</legend><div class="opts">
+          <label><input type="radio" name="budget" data-i="0" value="under-25" required><span>Under $25k</span></label>
+          <label><input type="radio" name="budget" data-i="1" value="25-50"><span>$25k to $50k</span></label>
+          <label><input type="radio" name="budget" data-i="2" value="50-100"><span>$50k to $100k</span></label>
+          <label><input type="radio" name="budget" data-i="3" value="100-plus"><span>$100k+</span></label>
+          <label><input type="radio" name="budget" data-i="9" value="unsure"><span>Not sure yet</span></label>
+        </div></fieldset>
+        <fieldset><legend>When would you like to start?</legend><div class="opts">
+          <label><input type="radio" name="when" value="asap" required><span>As soon as possible</span></label>
+          <label><input type="radio" name="when" value="3-6"><span>In 3 to 6 months</span></label>
+          <label><input type="radio" name="when" value="planning"><span>Just planning</span></label>
+        </div></fieldset>
+        <div class="fit" aria-live="polite"></div>
+        <div class="fields">
+          <label>Name<input name="name" required autocomplete="name"></label>
+          <label>Phone (Dave usually texts)<input name="phone" type="tel" required autocomplete="tel"></label>
+          <label>Email<input name="email" type="email" autocomplete="email"></label>
+          <label>City<input name="city" autocomplete="address-level2"></label>
+          <label class="full">Tell Dave about it (optional)<textarea name="notes" rows="4" placeholder="What you want to change, what bugs you about the room now, photos you can text later"></textarea></label>
+        </div>
+        <div class="cta-row"><button class="btn" type="submit">Send to Dave</button></div>
+        <p style="font-size:14px;color:var(--muted);margin-top:14px">Budget ranges for the fit check are drafts. [CONFIRM RANGES WITH DAVE]</p>
+      </form>
+      <div class="done" role="status"><span class="dim l">Sent</span><h2>Thanks. Dave has it.</h2><p class="lede">He will call or text you within [1 BUSINESS DAY]. Live version: this texts Dave the summary the moment you hit send, so nothing sits in an inbox.</p></div>
+    </div>
+  </div>
+</section>

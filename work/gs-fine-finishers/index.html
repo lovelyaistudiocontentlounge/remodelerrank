@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GS Fine Finishers | Field Rebuild 006 | RemodelerRank</title>
+<meta name="description" content="Twenty years of five-star, on-time cabinet work, and a website talking to the wrong buyer. How RemodelerRank turned GS Fine Finishers toward Bay Area designers.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="canonical" href="https://remodelerrank.com/work/gs-fine-finishers">
+<link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;900&family=Lora:ital,wght@1,500;1,600&family=Karla:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bone: #F6F3EC; --bone-deep: #EDE8DC; --charcoal: #1B1A17; --charcoal-soft: #26241F;
+    --ink-soft: #5C594F; --line: #DDD6C6; --sage: #7E9A8B; --sage-deep: #5E7B6D; --white: #FFFFFF;
+  }
+
+  body {
+    font-family: 'Karla', Arial, sans-serif; background: var(--bone); color: var(--charcoal);
+    font-size: 16px; line-height: 1.7; -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, .display { font-family: 'Archivo', Arial, sans-serif; }
+  .label {
+    font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 1.5px;
+    text-transform: uppercase; color: var(--sage-deep); font-weight: 600;
+  }
+
+  nav {
+    background: var(--charcoal); padding: 18px 32px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  nav a { color: rgba(255,255,255,0.75); text-decoration: none; font-family: 'IBM Plex Mono', monospace; font-size: 13px; letter-spacing: 0.5px; }
+  nav a:hover { color: var(--sage); }
+  nav img { height: 22px; width: auto; display: block; }
+
+  section { position: relative; }
+  .light { background: var(--bone); }
+  .dark { background: var(--charcoal); color: rgba(255,255,255,0.92); }
+  .dark .label { color: var(--sage); }
+  .tinted { background: var(--bone-deep); }
+
+  .inner { max-width: 900px; margin: 0 auto; padding: 90px 24px; }
+  .inner.tight { padding-top: 64px; padding-bottom: 64px; }
+
+  /* ---- Hero ---- */
+  .hero { min-height: 92vh; display: flex; align-items: flex-end; overflow: hidden; }
+  .hero-bg { position: absolute; inset: 0; }
+  .hero-bg img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .hero-scrim { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(27,26,23,0.35) 0%, rgba(27,26,23,0.55) 55%, rgba(27,26,23,0.92) 100%); }
+  .hero-body { position: relative; max-width: 900px; margin: 0 auto; padding: 0 24px 64px; color: var(--white); width: 100%; }
+  .hero-meta { display: flex; align-items: center; gap: 16px; margin-bottom: 20px; flex-wrap: wrap; }
+  .hero-meta .divider { width: 22px; height: 1px; background: var(--sage); }
+  .hero-client { font-weight: 900; text-transform: uppercase; letter-spacing: -0.5px; font-size: clamp(26px, 4.6vw, 42px); margin-bottom: 22px; }
+  .hero-problem {
+    font-weight: 900; text-transform: uppercase; letter-spacing: -0.5px;
+    font-size: clamp(24px, 4.2vw, 40px); line-height: 1.1; max-width: 780px; margin-bottom: 24px; text-wrap: balance;
+  }
+  .hero-hand {
+    font-family: 'Caveat', cursive; font-weight: 600; font-size: clamp(20px, 2.6vw, 25px);
+    color: var(--sage); line-height: 1.3; transform: rotate(-1deg); max-width: 320px;
+  }
+
+  /* ---- Problem statement ---- */
+  .problem-head { font-weight: 900; text-transform: uppercase; letter-spacing: -0.5px; font-size: clamp(30px, 5.2vw, 52px); line-height: 1; margin-bottom: 36px; text-wrap: balance; }
+  .problem-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: start; }
+  .diagnosis-list { list-style: none; }
+  .diagnosis-list li {
+    display: flex; gap: 12px; padding: 13px 0; border-top: 1px solid var(--line);
+    font-size: 15px; color: var(--ink-soft);
+  }
+  .diagnosis-list li:last-child { border-bottom: 1px solid var(--line); }
+  .diagnosis-list .x { color: var(--sage-deep); font-weight: 700; flex-shrink: 0; }
+  .problem-note { font-family: 'Caveat', cursive; font-weight: 600; font-size: 24px; color: var(--sage-deep); line-height: 1.35; transform: rotate(-1deg); align-self: center; }
+
+  /* ---- Pages fighting each other (Coda's own signature block: three
+     near-duplicate keyword pages, shown as literally overlapping) ---- */
+  .fight-head { text-align: center; margin-bottom: 48px; }
+  .fight-head h2 { font-weight: 900; text-transform: uppercase; font-size: clamp(24px, 4vw, 36px); letter-spacing: -0.4px; }
+  .fight-rows { max-width: 700px; margin: 0 auto; }
+  .fight-row {
+    display: grid; grid-template-columns: 1fr auto; gap: 16px; align-items: center;
+    padding: 18px 22px; border: 1px solid var(--line); background: var(--white);
+  }
+  .fight-row + .fight-row { border-top: none; }
+  .fight-url { font-family: 'IBM Plex Mono', monospace; font-size: 13px; color: var(--charcoal); }
+  .fight-tag { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; color: var(--sage-deep); background: var(--bone-deep); padding: 4px 10px; white-space: nowrap; }
+  .fight-vs { text-align: center; font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: var(--ink-soft); padding: 6px 0; letter-spacing: 1px; }
+  .fight-annot { text-align: center; margin-top: 32px; font-family: 'Caveat', cursive; font-weight: 600; font-size: 24px; color: var(--sage-deep); transform: rotate(-1deg); }
+  .fight-flag { text-align: center; margin-top: 28px; font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: var(--ink-soft); letter-spacing: 0.5px; }
+
+  /* ---- Rebuild reveal ---- */
+  .rebuild-head { font-weight: 900; text-transform: uppercase; letter-spacing: -0.5px; font-size: clamp(26px, 4.6vw, 44px); line-height: 1.05; margin-bottom: 20px; text-wrap: balance; }
+  .rebuild-sub { color: rgba(255,255,255,0.62); font-size: 16px; max-width: 60ch; margin-bottom: 44px; }
+  .rebuild-media { display: grid; grid-template-columns: 1.3fr 1fr; gap: 24px; align-items: center; }
+  .rebuild-laptop { background: #100F0D; border-radius: 6px; padding: 8px; box-shadow: 0 24px 60px rgba(0,0,0,0.5); }
+  .rebuild-screen { aspect-ratio: 16/10; overflow: hidden; position: relative; background: var(--white); }
+  .rebuild-screen img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .rebuild-screen-overlay { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(27,26,23,0.15), rgba(27,26,23,0.55)); display: flex; flex-direction: column; align-items: center; justify-content: flex-end; padding: 16px; }
+  .rebuild-screen-overlay .wordmark { font-family: 'Archivo', sans-serif; font-weight: 800; font-size: 18px; color: var(--white); margin-bottom: 8px; }
+  .rebuild-screen-overlay .tag { font-family: 'Lora', serif; font-style: italic; color: var(--white); font-size: 12px; }
+  .rebuild-checklist { list-style: none; }
+  .rebuild-checklist li { display: flex; gap: 10px; padding: 10px 0; font-size: 13.5px; color: rgba(255,255,255,0.75); }
+  .rebuild-checklist .check { color: var(--sage); flex-shrink: 0; }
+  .rebuild-link { display: inline-flex; align-items: center; gap: 8px; margin-top: 28px; font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 1px; text-transform: uppercase; color: var(--white); text-decoration: none; }
+  .rebuild-link::after { content: ''; width: 20px; height: 1px; background: var(--white); }
+
+  /* ---- X-ray ---- */
+  .xray-head { text-align: center; margin-bottom: 56px; }
+  .xray-head h2 { font-weight: 900; text-transform: uppercase; font-size: clamp(26px, 4.4vw, 42px); letter-spacing: -0.4px; line-height: 1.1; }
+  .xray-head .sub { color: var(--ink-soft); font-size: 15px; margin-top: 14px; }
+  .xray-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); }
+  .xray-item { background: var(--bone); padding: 28px 26px; }
+  .xray-item h3 { font-weight: 700; text-transform: uppercase; font-size: 14px; letter-spacing: 0.3px; margin-bottom: 8px; }
+  .xray-item p { font-size: 14px; color: var(--ink-soft); }
+  .xray-item .meta { font-family: 'IBM Plex Mono', monospace; font-size: 10px; color: var(--sage-deep); letter-spacing: 1px; text-transform: uppercase; margin-top: 10px; display: block; }
+
+  /* ---- Business outcome ---- */
+  .outcome-block { margin-bottom: 56px; }
+  .outcome-block:last-child { margin-bottom: 0; }
+  .outcome-tag {
+    display: inline-block; font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 1.5px;
+    text-transform: uppercase; font-weight: 700; padding: 5px 12px; margin-bottom: 20px;
+  }
+  .outcome-tag.strategy { background: var(--sage); color: var(--charcoal); }
+  .outcome-tag.verified { background: var(--line); color: var(--ink-soft); }
+  .outcome-list { list-style: none; }
+  .outcome-list li { padding: 12px 0; border-top: 1px solid var(--line); font-size: 15px; color: var(--ink-soft); }
+  .outcome-list li:last-child { border-bottom: 1px solid var(--line); }
+  .outcome-empty { padding: 24px; border: 1px dashed var(--line); text-align: center; font-size: 14px; color: var(--ink-soft); font-style: italic; }
+
+  /* ---- Quote block: real, unlike the other three ---- */
+  .quote-block { text-align: center; }
+  .quote-real { border: 1px solid var(--line); background: var(--white); padding: 44px 32px; max-width: 640px; margin: 0 auto; }
+  .quote-real .qmark { font-family: 'Lora', serif; font-style: italic; font-size: 40px; color: var(--sage); margin-bottom: 10px; }
+  .quote-real p { font-family: 'Lora', serif; font-style: italic; color: var(--charcoal); font-size: 18px; line-height: 1.6; }
+  .quote-real .attr { display: block; margin-top: 20px; }
+
+  /* ---- Field note ---- */
+  .field-note-final { text-align: center; }
+  .field-note-final .hand { font-family: 'Caveat', cursive; font-weight: 700; font-size: clamp(26px, 4vw, 36px); color: var(--sage-deep); line-height: 1.3; transform: rotate(-1deg); display: inline-block; }
+
+  .back-link { text-align: center; padding: 56px 24px 90px; }
+  .back-link a { display: inline-flex; align-items: center; gap: 8px; font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 1px; text-transform: uppercase; color: var(--charcoal); text-decoration: none; }
+  .back-link a::before { content: ''; width: 20px; height: 1px; background: var(--charcoal); }
+
+  footer { background: var(--charcoal); color: rgba(255,255,255,0.5); padding: 40px 24px; text-align: center; font-size: 13px; }
+
+  @media (max-width: 760px) {
+    .problem-grid, .rebuild-media, .xray-grid { grid-template-columns: 1fr; }
+    .inner { padding: 56px 20px; }
+    .problem-note { text-align: left; }
+    .fight-row { grid-template-columns: 1fr; text-align: left; }
+  }
+
+  /* ---- GS draft additions ---- */
+  .draft-bar { background: #F2D98C; color: var(--charcoal); font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 0.4px; padding: 10px 24px; text-align: center; line-height: 1.5; }
+  .ph { background: #F2D98C; color: var(--charcoal); font-family: 'IBM Plex Mono', monospace; font-size: 0.78em; padding: 1px 6px; font-style: normal; letter-spacing: 0; text-transform: none; font-weight: 500; white-space: normal; }
+
+  /* Signature block: who the old site was talking to vs. who GS actually wants */
+  .aud-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--line); border: 1px solid var(--line); max-width: 760px; margin: 0 auto; }
+  .aud-col { background: var(--white); padding: 26px 24px; }
+  .aud-col h3 { font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--ink-soft); font-weight: 600; margin-bottom: 14px; }
+  .aud-col.after h3 { color: var(--sage-deep); }
+  .aud-col ul { list-style: none; }
+  .aud-col li { padding: 9px 0; border-top: 1px solid var(--line); font-size: 14.5px; color: var(--ink-soft); }
+  .aud-col.after li { color: var(--charcoal); }
+  .aud-col li:first-child { border-top: none; }
+
+  .photo-pair { display: grid; grid-template-columns: 1.4fr 1fr; gap: 16px; margin-top: 44px; }
+  .photo-pair img { width: 100%; height: 100%; aspect-ratio: 4/5; object-fit: cover; display: block; }
+  .photo-pair figcaption { font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: var(--ink-soft); margin-top: 8px; letter-spacing: 0.4px; }
+
+  @media (max-width: 760px) {
+    .aud-grid, .photo-pair { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<div class="draft-bar">DRAFT, not linked from the Work page and hidden from search. Yellow notes are placeholders to fill once the GS site design is final and Andy approves the case study.</div>
+
+<nav>
+  <a href="../index.html">&#8592; All Work</a>
+  <a href="/"><img src="../../images/logo-reversed.svg" alt="RemodelerRank"></a>
+  <span style="width: 60px;"></span>
+</nav>
+
+<section class="hero">
+  <div class="hero-bg"><img src="images/hero.webp" alt="GS Fine Finishers, walnut and white kitchen with a painted range wall"></div>
+  <div class="hero-scrim"></div>
+  <div class="hero-body">
+    <div class="hero-meta">
+      <span class="label">Field Rebuild 006</span>
+      <span class="divider"></span>
+      <span class="label">Pleasanton, CA</span>
+    </div>
+    <div class="hero-client">GS Fine Finishers</div>
+    <div class="hero-problem">Twenty years of on-time cabinets. A website talking to the wrong buyer.</div>
+    <div class="hero-hand">The work was built for designers.<br>The site was built for everyone else.</div>
+  </div>
+</section>
+
+<section class="light">
+  <div class="inner">
+    <div class="problem-head">Since 2006.<br>Invisible to the trade.</div>
+    <div class="problem-grid">
+      <ul class="diagnosis-list">
+        <li><span class="x">&#10005;</span> Homeowner and contractor menus split across one site, so neither buyer got a clear answer</li>
+        <li><span class="x">&#10005;</span> All 21 reviews quoted on the site came from homeowners, none from the designers GS wants to work with</li>
+        <li><span class="x">&#10005;</span> The only next step was "Call us today," with no way to send plans or ask for a quote</li>
+        <li><span class="x">&#10005;</span> Stock-looking slider photos, while GS's real kitchens sat in Instagram reels</li>
+        <li><span class="x">&#10005;</span> The real specs, like dovetail drawers and doors cut in house, buried on subpages</li>
+        <li><span class="x">&#10005;</span> Mismatched suite numbers and phone numbers across directories</li>
+      </ul>
+      <div class="problem-note">Not a bad shop.<br>A shop pointed at the wrong door.</div>
+    </div>
+  </div>
+</section>
+
+<section class="tinted">
+  <div class="inner tight">
+    <div class="fight-head">
+      <span class="label">The Diagnosis</span>
+      <h2 style="margin-top: 14px;">Who the site was talking to</h2>
+    </div>
+    <div class="aud-grid">
+      <div class="aud-col">
+        <h3>The old site</h3>
+        <ul>
+          <li>Homeowners refacing a kitchen</li>
+          <li>Gliding shelves and closet systems</li>
+          <li>Doors and parts sold on their own</li>
+          <li>Finishing and CNC cutting for other shops</li>
+        </ul>
+      </div>
+      <div class="aud-col after">
+        <h3>Who GS actually wants</h3>
+        <ul>
+          <li>Bay Area designers, first</li>
+          <li>Contractors working with a designer</li>
+          <li>Full custom kitchens, start to delivery</li>
+          <li>Showroom visits to see the finish in person</li>
+        </ul>
+      </div>
+    </div>
+    <div class="fight-annot">One shop, four messages. The rebuild picks one.</div>
+    <div class="fight-flag">From the live site's own pages and reviews during the audit, and from the owner interview on December 2, 2026.</div>
+  </div>
+</section>
+
+<section class="dark">
+  <div class="inner">
+    <span class="label">The Rebuild</span>
+    <div class="rebuild-head" style="margin-top: 18px;">A trade site built for designers. Plugged into the tools the shop already runs.</div>
+    <p class="rebuild-sub">GS's own kitchens up front, a quote request built around a designer's plans, and the shop's real lead times and showrooms on the page. Every piece connects to what Andy and Angie already use, so the site never becomes one more thing to manage.</p>
+    <div class="rebuild-media">
+      <div class="rebuild-laptop">
+        <div class="rebuild-screen">
+          <img src="images/rebuild-home.jpg" alt="GS Fine Finishers rebuilt homepage" style="object-position: top left;">
+        </div>
+      </div>
+      <ul class="rebuild-checklist">
+        <li><span class="check">&#10003;</span> One audience: designers first, contractors with a designer</li>
+        <li><span class="check">&#10003;</span> GS's own project photos in place of stock images</li>
+        <li><span class="check">&#10003;</span> A quote request that takes plans, with a reply in 24 to 48 hours</li>
+        <li><span class="check">&#10003;</span> The showrooms that carry GS cabinets, with online appointment requests</li>
+        <li><span class="check">&#10003;</span> Partner designers featured and linked</li>
+        <li><span class="check">&#10003;</span> License, hours and one consistent address everywhere GS is listed</li>
+      </ul>
+    </div>
+    <a class="rebuild-link" href="https://gs-preview-remodelerrank.netlify.app" target="_blank" rel="noopener">View the preview</a>
+    <p style="margin-top: 14px;"><span class="ph">[SWAP: screenshot and link to the live site after the rebuild ships. The current image shows the first prototype.]</span></p>
+  </div>
+</section>
+
+<section class="light">
+  <div class="inner">
+    <div class="xray-head">
+      <span class="label">You See A Website</span>
+      <h2 style="margin-top: 10px;">I See A Shop Finally Talking To The Right Buyer</h2>
+      <p class="sub">Every part of the rebuild has a job. Here's what each one is actually for.</p>
+    </div>
+    <div class="xray-grid">
+      <div class="xray-item">
+        <h3>Speak To One Buyer</h3>
+        <p>The homeowner menus and side services come off the main path, so a designer lands on exactly what GS builds for them.</p>
+        <span class="meta">Positioning</span>
+      </div>
+      <div class="xray-item">
+        <h3>Show The Real Work</h3>
+        <p>Kitchens GS actually built, pulled from its own Instagram, in place of photos nobody could vouch for.</p>
+        <span class="meta">Trust</span>
+      </div>
+      <div class="xray-item">
+        <h3>Make The First Step Easy</h3>
+        <p>Send plans, get a linear-foot quote in 24 to 48 hours. The request lands in the inbox Angie already works from.</p>
+        <span class="meta">Conversion</span>
+      </div>
+      <div class="xray-item">
+        <h3>Get People In To See The Finish</h3>
+        <p>Jobs are lost on price until someone sees the finish in person. The showrooms and an appointment request do that work.</p>
+        <span class="meta">Sales</span>
+      </div>
+      <div class="xray-item">
+        <h3>Name What Makes GS Different</h3>
+        <p>Every base cabinet rolls out. Glass held in, not caulked. Painted doors cut in house. Plain words for details designers care about.</p>
+        <span class="meta">Messaging</span>
+      </div>
+      <div class="xray-item">
+        <h3>Clean Up Every Listing</h3>
+        <p>One name, one address and one phone number across Google, Yelp and the directories, so the wrong leads stop coming in.</p>
+        <span class="meta">Local Search</span>
+      </div>
+    </div>
+
+    <figure class="photo-pair">
+      <div><img src="images/work-1.webp" alt="GS Fine Finishers, dark island with walnut cabinetry"></div>
+      <div><img src="images/work-2.webp" alt="GS Fine Finishers, white oak double vanity"></div>
+    </figure>
+    <p style="margin-top: 10px; font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: var(--ink-soft);">Project photos by GS Fine Finishers. <span class="ph">[CONFIRM: Andy's OK to show these here, and pick final photos]</span></p>
+  </div>
+</section>
+
+<section class="tinted">
+  <div class="inner">
+    <span class="label">The Results</span>
+
+    <div class="outcome-block" style="margin-top: 24px;">
+      <span class="outcome-tag strategy">Strategy / Current Build</span>
+      <ul class="outcome-list">
+        <li>Turn a homeowner-facing site into one built for Bay Area designers</li>
+        <li>Replace "Call us today" with a quote request built around a designer's plans</li>
+        <li>Get more designers and their clients into the showrooms to see the finish</li>
+        <li>Stop the off-target Google and Yelp leads with consistent, trade-focused listings</li>
+      </ul>
+    </div>
+
+    <div class="outcome-block">
+      <span class="outcome-tag verified">Verified Results</span>
+      <div class="outcome-empty">The rebuild hasn't launched yet. This stays empty until there's a real number to put here, not a guess. <span class="ph">[AFTER LAUNCH: quote requests per month, showroom appointments, designer partners added]</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="light">
+  <div class="inner quote-block">
+    <div class="quote-real">
+      <div class="qmark">"</div>
+      <p><span class="ph">[QUOTE NEEDED: a line from a partner designer (Shawn, Ron at Kitchen Experts, Chi or Amy) gathered during the designer interviews, or from Andy or Angie after launch. Use real words only.]</span></p>
+      <span class="label attr"><span class="ph">[NAME, COMPANY]</span></span>
+    </div>
+  </div>
+</section>
+
+<section class="tinted">
+  <div class="inner tight field-note-final">
+    <span class="hand">The work was built for designers.<br>Now the site is too.</span>
+  </div>
+</section>
+
+<div class="back-link light">
+  <a href="../index.html">See more work</a>
+</div>
+
+<footer>
+  RemodelerRank. Marketing for remodeling contractors across Northern California.
+</footer>
+
+</body>
+</html>

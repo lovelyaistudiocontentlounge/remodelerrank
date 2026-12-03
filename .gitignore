@@ -14,3 +14,7 @@ remodelerrank/
 
 # Local Netlify folder
 .netlify
+
+# Raw client photo libraries (too large for git; kept locally)
+clients/dna-construction-services/photos/
+clients/gs-fine-finishers/photos/

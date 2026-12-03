@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GS Territories Preview</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;0,6..96,700;1,6..96,500&family=Instrument+Sans:wght@400;500;600&family=Barlow+Semi+Condensed:wght@500;600;700&family=Martian+Mono:wght@400;500&family=Schibsted+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root { --char: #23252d; --sand: #d7b39a; --gray: #eef1f2; --lac: #FBF8F2; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #d9dbde; font: 15px/1.5 "Instrument Sans", Arial, sans-serif; color: var(--char); }
+  .intro { max-width: 1240px; margin: 0 auto; padding: 32px 16px 8px; }
+  .intro h1 { font: 600 22px/1.2 "Instrument Sans", sans-serif; margin: 0 0 6px; }
+  .intro p { margin: 0; color: #4b4e57; max-width: 70ch; }
+  .board { max-width: 1240px; margin: 0 auto; padding: 20px 16px 48px; display: grid; gap: 36px; }
+  .label { font: 600 13px/1.3 "Instrument Sans", sans-serif; letter-spacing: .06em; margin: 0 0 10px; display: flex; gap: 12px; align-items: baseline; flex-wrap: wrap; }
+  .label span { font-weight: 400; letter-spacing: 0; color: #4b4e57; }
+  .frame { border-radius: 10px; overflow: hidden; box-shadow: 0 20px 50px -24px rgba(0,0,0,.45); }
+  .bar { height: 26px; background: #c9ccd1; display: flex; align-items: center; gap: 6px; padding: 0 10px; }
+  .bar i { width: 9px; height: 9px; border-radius: 50%; background: #a8acb3; }
+  .mono-gs { font-family: "Bodoni Moda", Didot, serif; font-weight: 700; letter-spacing: -.02em; }
+
+  /* ---------- A: The Finish Room ---------- */
+  .a { background: var(--char); color: #e9e6e1; }
+  .a nav { display: flex; justify-content: space-between; align-items: center; padding: 18px 32px; border-bottom: 1px solid #353844; font-size: 13px; }
+  .a nav .mono-gs { font-size: 26px; color: #fff; }
+  .a nav .links { display: flex; gap: 22px; color: #b9b6b0; }
+  .a nav .cta { color: var(--char); background: var(--sand); padding: 9px 14px; font-weight: 600; }
+  .a .hero { display: grid; grid-template-columns: 1.05fr 1fr; gap: 40px; padding: 56px 32px 64px; align-items: center; }
+  .a h2 { font: 500 clamp(40px, 5vw, 64px)/1 "Bodoni Moda", serif; margin: 0 0 18px; color: #fff; }
+  .a .sub { color: #b9b6b0; max-width: 34ch; margin: 0 0 26px; }
+  .a .btn { display: inline-block; border: 1px solid var(--sand); color: var(--sand); padding: 12px 18px; font-weight: 600; font-size: 14px; }
+  .a .stage { display: flex; gap: 22px; justify-content: center; align-items: flex-end; }
+  .a .door { position: relative; width: 150px; height: 240px; background: #ECE8E1; overflow: hidden; box-shadow: 0 30px 40px -20px rgba(0,0,0,.7); }
+  .a .door.navy { background: #2f3c52; height: 210px; width: 130px; }
+  .a .door::before { content: ""; position: absolute; inset: 16% 18%; box-shadow: inset 1px 1px 0 rgba(0,0,0,.12), inset -1px -1px 0 rgba(255,255,255,.5); }
+  .a .door.navy::before { box-shadow: inset 1px 1px 0 rgba(0,0,0,.3), inset -1px -1px 0 rgba(255,255,255,.12); }
+  .a .door::after { content: ""; position: absolute; top: -20%; bottom: -20%; width: 34%; left: -50%;
+    background: linear-gradient(100deg, transparent, rgba(255,240,225,.55), transparent); transform: skewX(-14deg);
+    animation: sweep 3.6s cubic-bezier(.45,.05,.3,1) infinite; }
+  .a .door.navy::after { animation-delay: 1.2s; background: linear-gradient(100deg, transparent, rgba(215,179,154,.35), transparent); }
+  @keyframes sweep { 0% { left: -50%; } 55%, 100% { left: 130%; } }
+  .a .chipcap { margin-top: 12px; font-size: 12px; color: #9e9b95; text-align: center; }
+  .a .chipcap b { color: #fff; font-weight: 600; }
+
+  /* ---------- B: The Production Board ---------- */
+  .b { background: var(--gray); color: var(--char); }
+  .b .top { background: var(--char); color: #fff; display: flex; justify-content: space-between; padding: 8px 32px; font: 500 12px "Martian Mono", monospace; flex-wrap: wrap; gap: 8px; }
+  .b .top b { color: var(--sand); font-weight: 500; }
+  .b nav { display: flex; justify-content: space-between; align-items: center; padding: 16px 32px; border-bottom: 2px solid var(--char); }
+  .b nav .mono-gs { font-size: 26px; }
+  .b nav .links { display: flex; gap: 22px; font: 600 15px "Barlow Semi Condensed", sans-serif; letter-spacing: .04em; text-transform: uppercase; }
+  .b .hero { display: grid; grid-template-columns: .9fr 1.1fr; gap: 40px; padding: 44px 32px 56px; align-items: start; }
+  .b h2 { font: 700 clamp(44px, 5.4vw, 72px)/.92 "Barlow Semi Condensed", sans-serif; text-transform: uppercase; margin: 0 0 18px; letter-spacing: -.01em; }
+  .b .sub { max-width: 36ch; margin: 0 0 22px; color: #3e414b; }
+  .b .btn { display: inline-block; background: var(--char); color: #fff; padding: 12px 18px; font: 600 15px "Barlow Semi Condensed", sans-serif; letter-spacing: .05em; text-transform: uppercase; }
+  .b .boardhead { display: flex; justify-content: space-between; font: 500 11px "Martian Mono", monospace; margin-bottom: 8px; }
+  .b .weeks { display: grid; grid-template-columns: 84px repeat(8, 1fr); gap: 3px; font: 500 10.5px "Martian Mono", monospace; }
+  .b .weeks .h { padding: 4px 0; text-align: center; color: #5d606a; }
+  .b .weeks .r { padding: 9px 6px 9px 0; font: 600 13px "Barlow Semi Condensed", sans-serif; text-transform: uppercase; letter-spacing: .03em; }
+  .b .slot { height: 34px; display: grid; place-items: center; color: #fff; background: var(--char); animation: flip .5s ease both; transform-origin: top; }
+  .b .slot.open { background: var(--sand); color: var(--char); }
+  .b .slot.held { background: #8d919b; }
+  @keyframes flip { from { transform: rotateX(90deg); opacity: 0; } to { transform: none; opacity: 1; } }
+  .b .key { display: flex; gap: 16px; margin-top: 10px; font: 500 11px "Martian Mono", monospace; }
+  .b .key i { display: inline-block; width: 12px; height: 12px; vertical-align: -2px; margin-right: 6px; background: var(--char); }
+  .b .key i.open { background: var(--sand); } .b .key i.held { background: #8d919b; }
+
+  /* ---------- C: The Maker's Mark ---------- */
+  .c { background: var(--lac); color: var(--char); font-family: "Schibsted Grotesk", sans-serif; }
+  .c nav { display: flex; justify-content: space-between; align-items: center; padding: 18px 32px; border-bottom: 1px solid #e4dccf; font-size: 14px; }
+  .c nav .links { display: flex; gap: 22px; color: #555864; }
+  .c nav .cta { border-bottom: 2px solid var(--char); font-weight: 600; }
+  .c .hero { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; padding: 48px 32px 56px; align-items: center; }
+  .c h2 { font: 500 clamp(40px, 5vw, 64px)/1.02 "Bodoni Moda", serif; margin: 0 0 18px; }
+  .c .sub { max-width: 36ch; color: #4b4e57; margin: 0 0 24px; }
+  .c .btn { display: inline-block; background: var(--char); color: var(--lac); padding: 12px 18px; font-weight: 600; font-size: 14px; }
+  .c .stamp { width: 74px; height: 74px; border-radius: 50%; border: 2px solid var(--sand); display: grid; place-items: center; color: var(--sand); }
+  .c .stamp.small { width: 52px; height: 52px; }
+  .c nav .stamp.small { border-color: var(--char); color: var(--char); }
+  .c .stamp .mono-gs { font-size: 26px; }
+  .c .stamp.small .mono-gs { font-size: 19px; }
+  .c .line { position: relative; padding-left: 34px; }
+  .c .line::before { content: ""; position: absolute; left: 9px; top: 8px; bottom: 8px; width: 2px; background: #e2d6c6; }
+  .c .pt { position: relative; margin-bottom: 22px; }
+  .c .pt::before { content: ""; position: absolute; left: -30px; top: 10px; width: 12px; height: 12px; border-radius: 50%; background: var(--lac); border: 2px solid var(--sand); }
+  .c .pt.now::before { background: var(--sand); }
+  .c .yr { font: 700 30px/1 "Bodoni Moda", serif; }
+  .c .pt p { margin: 4px 0 0; color: #4b4e57; font-size: 14px; }
+  .c .pt q { display: block; font: 500 italic 19px/1.3 "Bodoni Moda", serif; color: var(--char); margin-top: 6px; quotes: "\201C" "\201D"; }
+  .c .press { animation: press 2.8s cubic-bezier(.3,1.6,.5,1) infinite; }
+  @keyframes press { 0%, 12% { transform: scale(1.35) rotate(-8deg); opacity: 0; } 30%, 85% { transform: scale(1) rotate(-8deg); opacity: 1; } 100% { opacity: 0; transform: scale(1) rotate(-8deg); } }
+  .c .photo { position: relative; aspect-ratio: 4/3; background: linear-gradient(135deg, #e9e1d4, #cfc3b0); display: grid; place-items: end start; padding: 14px; font-size: 12px; color: #6a6253; margin-bottom: 18px; }
+  .c .photo .stamp { position: absolute; right: 16px; top: 16px; background: rgba(251,248,242,.85); }
+
+  .note { font-size: 13.5px; color: #3e414b; margin: 10px 2px 0; max-width: 90ch; }
+  @media (max-width: 860px) {
+    .a .hero, .b .hero, .c .hero { grid-template-columns: 1fr; }
+    nav .links { display: none !important; }
+    .b .weeks { grid-template-columns: 64px repeat(8, 1fr); }
+  }
+  @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+</style>
+</head>
+<body>
+<div class="intro">
+  <h1>GS Fine Finishers: three looks to choose from</h1>
+  <p>The top of the homepage in each direction. All three use GS's own monogram, charcoal and sand. Real photos replace the gray stand-ins later. The moving part in each is its signature feature.</p>
+</div>
+
+<div class="board">
+  <section>
+    <p class="label">A. THE FINISH ROOM <span>Leads with the finish. Dark like a spray booth; light sweeps across each door to show how smooth it is.</span></p>
+    <div class="frame"><div class="bar"><i></i><i></i><i></i></div>
+      <div class="a">
+        <nav><span class="mono-gs">GS</span><div class="links"><span>Finishing</span><span>Doors and Finishes</span><span>For Designers</span></div><span class="cta">Request a Trade Sample Kit</span></nav>
+        <div class="hero">
+          <div>
+            <h2>Done when we said. Every time.</h2>
+            <p class="sub">Twenty years of factory-smooth 2K finishes from our Pleasanton shop. Now built for designers, remodelers and installers.</p>
+            <span class="btn">Feel the finish: request samples</span>
+          </div>
+          <div>
+            <div class="stage"><div class="door"></div><div class="door navy"></div></div>
+            <p class="chipcap"><b>Shaker</b> in Alabaster, satin, on HDF &nbsp;/&nbsp; <b>Slab</b> in Ink, matte</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <p class="note">Feels: premium, craft-first. Watch out: dark pages can feel cold for a practical shop, and it needs clean close-up photos.</p>
+  </section>
+
+  <section>
+    <p class="label">B. THE PRODUCTION BOARD <span>Leads with the schedule. Reads like the board on a shop wall: open 2027 slots, lead times, dates.</span></p>
+    <div class="frame"><div class="bar"><i></i><i></i><i></i></div>
+      <div class="b">
+        <div class="top"><span>TRADE ONLY</span><span>NEXT OPEN SLOT: <b>WEEK OF JAN 18</b></span></div>
+        <nav><span class="mono-gs">GS</span><div class="links"><span>Finishing</span><span>Doors</span><span>Designers</span><span>Book a slot</span></div></nav>
+        <div class="hero">
+          <div>
+            <h2>Done when we said. Every time.</h2>
+            <p class="sub">Cabinets built and finished in Pleasanton, on the date we give you. Twenty years, 126 five-star reviews, two kitchens a day from February.</p>
+            <span class="btn">Hold a 2027 slot</span>
+          </div>
+          <div>
+            <div class="boardhead"><span>2027 PRODUCTION</span><span>UPDATED WEEKLY</span></div>
+            <div class="weeks" id="weeks"></div>
+            <div class="key"><span><i class="open"></i>OPEN</span><span><i class="held"></i>HELD</span><span><i></i>FULL</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <p class="note">Feels: dependable, built for GCs. It turns the promise into dates and gives the December booking push a home. Watch out: GS has to keep the board current, and it's less about craft.</p>
+  </section>
+
+  <section>
+    <p class="label">C. THE MAKER'S MARK <span>Leads with twenty years and Andy's word. The GS monogram stamps each section like a maker's mark.</span></p>
+    <div class="frame"><div class="bar"><i></i><i></i><i></i></div>
+      <div class="c">
+        <nav><div class="stamp small"><span class="mono-gs">GS</span></div><div class="links"><span>Finishing</span><span>Doors and Finishes</span><span>For Designers</span></div><span class="cta">Request a Trade Sample Kit</span></nav>
+        <div class="hero">
+          <div>
+            <h2>Done when we said. Every time.</h2>
+            <p class="sub">Since 2006, homeowners have given our work five stars for one reason: we keep our word. Now that word is behind your jobs.</p>
+            <span class="btn">Become a trade partner</span>
+          </div>
+          <div>
+            <div class="photo">Photo: Andy's crew at work, from the reels<div class="stamp press"><span class="mono-gs">GS</span></div></div>
+            <div class="line">
+              <div class="pt"><span class="yr">2006</span><p>Opens in Pleasanton as Gliding Shelves.</p></div>
+              <div class="pt"><span class="yr">126</span><q>They came when they said they would and did what they said they would do.</q></div>
+              <div class="pt now"><span class="yr">2027</span><p>New machine: two kitchens a day, built for the trade.</p></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <p class="note">Feels: warm, personal, proven. Uses the logo GS already has. Watch out: it leans on homeowner history, so the trade angle has to come from the words.</p>
+  </section>
+</div>
+
+<script>
+  var cols = ['JAN 4','JAN 11','JAN 18','JAN 25','FEB 1','FEB 8','FEB 15','FEB 22'];
+  var rows = [['KITCHENS', ['f','f','o','o','h','o','o','o']], ['FINISH ONLY', ['f','h','f','o','o','o','o','o']], ['CNC', ['f','f','h','o','o','o','o','o']]];
+  var h = '<div></div>' + cols.map(function (c) { return '<div class="h">' + c + '</div>'; }).join('');
+  rows.forEach(function (r, ri) {
+    h += '<div class="r">' + r[0] + '</div>';
+    r[1].forEach(function (s, i) {
+      var cls = s === 'o' ? 'slot open' : s === 'h' ? 'slot held' : 'slot';
+      h += '<div class="' + cls + '" style="animation-delay:' + (0.15 + (ri * 8 + i) * 0.05) + 's">' + (s === 'o' ? 'OPEN' : s === 'h' ? 'HELD' : 'FULL') + '</div>';
+    });
+  });
+  document.getElementById('weeks').innerHTML = h;
+</script>
+</body>
+</html>

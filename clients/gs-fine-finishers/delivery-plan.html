@@ -1,0 +1,493 @@
+<title>GS Fine Finishers Growth Plan</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;900&family=Lora:ital,wght@1,500&family=Karla:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* Layout: one reading column with a full-width 17-week build schedule; trade-publication rules, no cards. */
+:root {
+  --bg: #F6F3EC; --bg-2: #EDE8DC; --fg: #1B1A17; --soft: #5C594F; --line: #DDD6C6;
+  --sage: #7E9A8B; --sage-deep: #5E7B6D; --sage-pale: #C9D2CA; --ask-bg: #E9E1C9; --ask-fg: #5a4d22;
+  --head: "Archivo", "Helvetica Neue", Arial, sans-serif;
+  --body: "Karla", "Helvetica Neue", Arial, sans-serif;
+  --note: "Lora", Georgia, serif;
+  --mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #1B1A17; --bg-2: #24221E; --fg: #EDE8DC; --soft: #A9A496; --line: #3A3832;
+  --sage: #8FAA9B; --sage-deep: #A9C2B4; --sage-pale: #3B4A42; --ask-bg: #3B382C; --ask-fg: #E3D6AA; color-scheme: dark; } }
+:root[data-theme="dark"] {
+  --bg: #1B1A17; --bg-2: #24221E; --fg: #EDE8DC; --soft: #A9A496; --line: #3A3832;
+  --sage: #8FAA9B; --sage-deep: #A9C2B4; --sage-pale: #3B4A42; --ask-bg: #3B382C; --ask-fg: #E3D6AA; color-scheme: dark; }
+
+body { background: var(--bg); color: var(--fg); font: 400 16.5px/1.6 var(--body); -webkit-font-smoothing: antialiased; }
+.page { max-width: 1120px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 48px 96px; }
+h1, h2, h3 { font-family: var(--head); margin: 0; text-wrap: balance; letter-spacing: -.01em; }
+h1 { font-weight: 900; font-size: clamp(34px, 5.6vw, 60px); line-height: 1.02; }
+h2 { font-weight: 700; font-size: clamp(24px, 3vw, 32px); line-height: 1.15; margin-bottom: 8px; }
+h3 { font-weight: 700; font-size: 18px; line-height: 1.3; }
+p { margin: 0 0 1em; max-width: 68ch; }
+.mono { font: 500 12px/1.5 var(--mono); letter-spacing: .04em; color: var(--soft); }
+.note { font-family: var(--note); font-style: italic; color: var(--soft); font-size: 18px; }
+.ask { font: 500 .8em var(--mono); background: var(--ask-bg); color: var(--ask-fg); padding: 1px 5px; }
+section { padding-top: 64px; }
+section > .mono:first-child { display: block; margin-bottom: 10px; }
+.intro { display: grid; gap: 14px; border-bottom: 2px solid var(--fg); padding-bottom: 32px; }
+.meta { display: flex; flex-wrap: wrap; gap: 8px 28px; }
+
+/* Key dates */
+.dates { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); border-top: 1px solid var(--fg); margin-top: 22px; }
+.date { padding: 18px 18px 18px 0; border-bottom: 1px solid var(--line); min-width: 0; }
+.date b { display: block; font: 700 22px/1.15 var(--head); margin: 6px 0 4px; font-variant-numeric: tabular-nums; }
+.date span:last-child { color: var(--soft); font-size: 15px; }
+
+/* Schedule */
+.gantt-wrap { overflow-x: auto; margin-top: 22px; border-top: 1px solid var(--fg); }
+.gantt { display: grid; grid-template-columns: 200px repeat(18, minmax(40px, 1fr)); min-width: 960px; font-size: 14px; }
+.gantt .wk { font: 500 10.5px/1.3 var(--mono); color: var(--soft); padding: 10px 4px; border-left: 1px solid var(--line); text-align: center; font-variant-numeric: tabular-nums; }
+.gantt .wk.hol { background: var(--bg-2); }
+.gantt .group { grid-column: 1 / -1; font: 500 11px/1 var(--mono); letter-spacing: .08em; color: var(--sage-deep); padding: 18px 0 8px; border-top: 1px solid var(--line); }
+.gantt .lab { padding: 8px 10px 8px 0; line-height: 1.3; }
+.gantt .lab small { display: block; color: var(--soft); font-family: var(--note); font-style: italic; font-size: 13px; }
+.gantt .cell { border-left: 1px solid var(--line); position: relative; }
+.gantt .cell.hol { background: var(--bg-2); }
+.bar { position: absolute; top: 50%; height: 14px; transform: translateY(-50%); background: var(--sage); z-index: 1; }
+.bar.light { background: var(--sage-pale); }
+.ms { position: absolute; top: 50%; left: 50%; width: 12px; height: 12px; border: 2px solid var(--fg); background: var(--bg); transform: translate(-50%, -50%) rotate(45deg); z-index: 2; }
+.legend { display: flex; flex-wrap: wrap; gap: 8px 24px; margin-top: 16px; font-size: 14px; color: var(--soft); align-items: center; }
+.legend i { display: inline-block; width: 22px; height: 10px; background: var(--sage); margin-right: 8px; vertical-align: middle; }
+.legend i.light { background: var(--sage-pale); }
+.legend i.ms2 { width: 10px; height: 10px; border: 2px solid var(--fg); background: var(--bg); transform: rotate(45deg); }
+.legend i.hol { background: var(--bg-2); border: 1px solid var(--line); }
+
+/* Tables */
+.tbl-wrap { overflow-x: auto; margin-top: 20px; }
+table { width: 100%; border-collapse: collapse; min-width: 620px; font-size: 15.5px; }
+th, td { text-align: left; vertical-align: top; padding: 12px 14px 12px 0; border-bottom: 1px solid var(--line); }
+thead th { font: 500 11px/1.4 var(--mono); letter-spacing: .06em; color: var(--soft); border-bottom: 1px solid var(--fg); }
+td.when { font: 500 13px/1.5 var(--mono); white-space: nowrap; font-variant-numeric: tabular-nums; }
+td .ch { font: 500 11px/1 var(--mono); color: var(--sage-deep); display: block; margin-bottom: 4px; letter-spacing: .05em; }
+tr.wkrow td { background: var(--bg-2); font: 500 11.5px/1 var(--mono); letter-spacing: .06em; padding: 10px 8px; }
+
+/* Columns */
+.two { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 28px 48px; margin-top: 22px; }
+.two > div { min-width: 0; }
+.list { list-style: none; padding: 0; margin: 0; border-top: 1px solid var(--fg); }
+.list li { padding: 12px 0; border-bottom: 1px solid var(--line); }
+.list li b { font-family: var(--head); }
+.rule { list-style: none; padding: 0; margin: 14px 0 0; }
+.rule li { padding: 6px 0 6px 22px; position: relative; }
+.rule li::before { content: ""; position: absolute; left: 2px; top: 14px; width: 8px; height: 8px; border: 1.5px solid var(--sage-deep); transform: rotate(45deg); }
+.pillars { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); border-top: 1px solid var(--fg); margin-top: 20px; }
+.pillars div { padding: 16px 16px 16px 0; border-bottom: 1px solid var(--line); min-width: 0; }
+.pillars .pct { font: 500 12px var(--mono); color: var(--sage-deep); }
+.pillars p { font-size: 15px; color: var(--soft); margin: 4px 0 0; }
+
+/* Tally */
+.tally { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); border-top: 2px solid var(--fg); margin-top: 26px; }
+.tally div { padding: 16px 14px 16px 0; border-bottom: 1px solid var(--line); min-width: 0; }
+.tally b { display: block; font: 900 clamp(34px, 4.4vw, 48px)/1 var(--head); font-variant-numeric: tabular-nums; color: var(--sage-deep); }
+.tally span { font-size: 14.5px; color: var(--soft); }
+.big-line { font: 700 clamp(20px, 2.4vw, 26px)/1.3 var(--head); max-width: 40ch; margin-top: 8px; }
+/* Month grid */
+.mgrid { width: 100%; border-collapse: collapse; min-width: 900px; font-size: 13.5px; table-layout: fixed; }
+.mgrid th { font: 500 11px/1.3 var(--mono); letter-spacing: .06em; color: var(--soft); text-align: left; padding: 10px 6px; border-bottom: 1px solid var(--fg); }
+.mgrid th:first-child { width: 190px; }
+.mgrid td { padding: 8px 6px; border-bottom: 1px solid var(--line); border-left: 1px solid var(--line); vertical-align: top; line-height: 1.35; }
+.mgrid td:first-child { border-left: 0; font-weight: 700; font-family: var(--head); padding-left: 0; }
+.mgrid td:first-child small { display: block; font: italic 12.5px var(--note); color: var(--soft); font-weight: 400; }
+.mgrid td.on { background: var(--sage-pale); }
+.mgrid td.hot { background: var(--sage); color: #fff; font-weight: 700; }
+.mgrid tr.grp td { background: none; border-left: 0; font: 500 11px/1 var(--mono); letter-spacing: .08em; color: var(--sage-deep); padding-top: 18px; }
+.num { font: 500 13px var(--mono); color: var(--sage-deep); white-space: nowrap; }
+
+/* One-page summary and folding sections */
+.onepage { padding-top: 48px; }
+.phases { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 2px solid var(--fg); margin-top: 22px; }
+.phases > div { padding: 18px 20px 18px 0; border-bottom: 1px solid var(--line); min-width: 0; }
+.phases > div + div { padding-left: 20px; border-left: 1px solid var(--line); }
+.phases h3 { font-size: 21px; margin: 6px 0 6px; }
+.phases p { font-size: 15.5px; color: var(--soft); margin: 0; }
+@media (max-width: 760px) { .phases { grid-template-columns: 1fr; } .phases > div + div { padding-left: 0; border-left: 0; } }
+.tap-hint { margin-top: 28px; font-family: var(--note); font-style: italic; color: var(--soft); }
+details.sec { margin-top: 0; border-top: 1px solid var(--line); }
+details.sec:last-of-type { border-bottom: 1px solid var(--line); }
+details.sec > summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: 1fr auto; gap: 4px 20px; align-items: center; padding: 22px 0; }
+details.sec > summary::-webkit-details-marker { display: none; }
+details.sec > summary .mono { grid-column: 1; }
+details.sec > summary h2 { grid-column: 1; margin: 0; font-size: clamp(19px, 2.2vw, 24px); }
+details.sec > summary .open-l { grid-column: 2; grid-row: 1 / span 2; font: 500 12px/1 var(--mono); letter-spacing: .06em; color: var(--sage-deep); border: 1px solid var(--sage); padding: 9px 12px; min-width: 64px; text-align: center; }
+details.sec[open] > summary .open-l { background: var(--sage); color: #fff; }
+details.sec[open] > summary .open-l::before { content: "Close"; } details.sec[open] > summary .open-l { font-size: 0; }
+details.sec[open] > summary .open-l::before { font-size: 12px; }
+details.sec > summary:hover h2 { color: var(--sage-deep); }
+details.sec > :not(summary) { animation: secin .35s ease; }
+details.sec[open] { padding-bottom: 36px; }
+@keyframes secin { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { details.sec > :not(summary) { animation: none; } }
+details.sec + footer { margin-top: 56px; }
+.site-link a { color: var(--sage-deep); }
+.site-link { display: none; }
+html.hosted .site-link { display: inline; }
+footer { margin-top: 72px; padding-top: 18px; border-top: 2px solid var(--fg); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; }
+</style>
+
+<div class="page">
+  <header class="intro">
+    <span class="mono">REMODELERRANK / GROWTH PLAN FOR REVIEW<span class="site-link"> &middot; <a href="../">See the website preview</a></span></span>
+    <h1>This is not a new website. It is every place GS shows up, fixed, then kept fresh for six months.</h1>
+    <p class="note">Listings, website, Google, answer articles, Instagram, LinkedIn, email, showrooms and reporting. Every job is on the schedule, built around the February machine install.</p>
+    <div class="meta mono"><span>PREPARED NOV 30, UPDATED DEC 1, 2026</span><span>7 MONTHS, DECEMBER TO JUNE</span><span>SHADED ITEMS NEED AN ANSWER FROM GS</span></div>
+  </header>
+
+
+
+  <section class="onepage">
+    <span class="mono">THE PLAN ON ONE PAGE</span>
+    <h2>Three phases. One shop that is easy to find, easy to trust and easy to order from.</h2>
+    <div class="phases">
+      <div><span class="mono">DECEMBER</span><h3>Fix and build</h3><p>Interview with Andy and Angie. Every listing fixed to say trade only. The site, sample kit and emails built from their answers.</p></div>
+      <div><span class="mono">JANUARY TO FEBRUARY</span><h3>Launch and the machine</h3><p>Site live Jan 12. Instagram, LinkedIn and email start. The February machine becomes the "we have room for your job" campaign.</p></div>
+      <div><span class="mono">MARCH TO JUNE</span><h3>Keep it fresh</h3><p>Something new almost every day: posts, Google updates, a monthly article, two emails a month, and a report on what is working.</p></div>
+    </div>
+    <div class="two" style="margin-top:28px">
+      <div>
+        <h3>What Andy and Angie do</h3>
+        <ul class="rule">
+          <li>One interview, about an hour</li>
+          <li>Approve copy and photos when we send them</li>
+          <li>Answer the leads that come in</li>
+          <li>Nothing new to log in to or update. Everything plugs into what they already use.</li>
+        </ul>
+      </div>
+      <div>
+        <h3>What changes for GS</h3>
+        <ul class="rule">
+          <li>Designers and contractors find GS, and see it is trade only</li>
+          <li>They see the capacity, so they are not afraid to send work</li>
+          <li>Quotes arrive with the job already described</li>
+          <li>Optional extras, their call: the production board, ballpark estimator, delivery map and Ask the shop helper</li>
+        </ul>
+      </div>
+    </div>
+    <p class="tap-hint">Every section below opens for the details. Read only what you want.</p>
+  </section>
+
+  <section>
+    <span class="mono">WHAT GS GETS, DECEMBER TO JUNE</span>
+    <h2>More than 230 pieces of scheduled work.</h2>
+    <p class="big-line">Month one fixes every listing. Then something new goes out almost every day, so a designer who looks GS up in June finds a shop that is clearly busy, current and built for the trade.</p>
+    <div class="tally">
+      <div><b>17</b><span>listings fixed in month one, then checked monthly</span></div>
+      <div><b>24</b><span>website pages, plus a monthly site update</span></div>
+      <div><b>6</b><span>answer articles, one a month</span></div>
+      <div><b>130</b><span>social posts: 3 a week on Instagram, 2 on LinkedIn</span></div>
+      <div><b>25</b><span>Google posts, plus a monthly profile refresh</span></div>
+      <div><b>14</b><span>emails, about two a month, plus a 5-step kit sequence</span></div>
+      <div><b>6</b><span>monthly reports with real numbers</span></div>
+    </div>
+  </section>
+
+  <details class="sec"><summary><span class="mono">SIX MONTHS, EVERY JOB</span><h2>Month by month.</h2><span class="open-l">Open</span></summary>
+    <p>Dark cells are build months. Light cells are the ongoing work that keeps everything fresh.</p>
+    <div class="tbl-wrap"><table class="mgrid">
+      <thead><tr><th>WORK</th><th>DEC</th><th>JAN</th><th>FEB</th><th>MAR</th><th>APR</th><th>MAY</th><th>JUN</th></tr></thead>
+      <tbody>
+        <tr class="grp"><td colspan="8">FOUNDATION</td></tr>
+        <tr><td>Listings<small>17 profiles, one story</small></td><td class="hot">Fix all 17</td><td class="hot">Finish, verify</td><td class="on">Monthly check</td><td class="on">Monthly check</td><td class="on">Monthly check</td><td class="on">Monthly check</td><td class="on">Monthly check</td></tr>
+        <tr><td>Website<small>trade site on the GS domain</small></td><td class="hot">Booking page, final build</td><td class="hot">Live Jan 12, 4 more pages</td><td class="hot">12 city pages</td><td class="on">Update: lead times, new work</td><td class="on">Update</td><td class="on">Update</td><td class="on">Update</td></tr>
+        <tr><td>Sample kit<small>trade sheet and finish card</small></td><td class="hot">Design</td><td class="hot">Print, ships from Jan 12</td><td class="on">Ships on request</td><td class="on">Ships</td><td class="on">Ships</td><td class="on">Ships</td><td class="on">Ships</td></tr>
+        <tr><td>Showrooms<small>2 showrooms and the shop</small></td><td class="hot">Confirm and photograph</td><td class="on">On site, listings</td><td></td><td class="on">Email: bring a client</td><td></td><td class="on">Refresh photos</td><td></td></tr>
+        <tr class="grp"><td colspan="8">SEARCH</td></tr>
+        <tr><td>Google Business Profile<small>weekly post, monthly refresh</small></td><td class="hot">Switch to trade only</td><td class="on">4 posts + refresh</td><td class="on">4 + refresh</td><td class="on">5 + refresh</td><td class="on">4 + refresh</td><td class="on">4 + refresh</td><td class="on">4 + refresh</td></tr>
+        <tr><td>Answer articles<small>the questions designers ask Google and ChatGPT</small></td><td></td><td class="on">Article 1</td><td class="on">Article 2</td><td class="on">Article 3</td><td class="on">Article 4</td><td class="on">Article 5</td><td class="on">Article 6</td></tr>
+        <tr><td>Trade reviews<small>ask partners for a review</small></td><td></td><td></td><td class="on">Monthly ask</td><td class="on">Monthly ask</td><td class="on">Monthly ask</td><td class="on">Monthly ask</td><td class="on">Monthly ask</td></tr>
+        <tr class="grp"><td colspan="8">SOCIAL AND EMAIL</td></tr>
+        <tr><td>Instagram<small>Mon reel, Wed carousel, Fri photo</small></td><td></td><td class="on">9 posts</td><td class="on">12</td><td class="on">13</td><td class="on">13</td><td class="on">13</td><td class="on">13</td></tr>
+        <tr><td>LinkedIn<small>Andy's profile, shared to the page</small></td><td class="on">5 posts</td><td class="on">9</td><td class="on">8</td><td class="on">9</td><td class="on">9</td><td class="on">9</td><td class="on">8</td></tr>
+        <tr><td>Email broadcasts<small>trade contacts and kit requests</small></td><td class="on">1</td><td class="on">2</td><td class="hot">3, machine</td><td class="on">2</td><td class="on">2</td><td class="on">2</td><td class="on">2</td></tr>
+        <tr class="grp"><td colspan="8">PROOF</td></tr>
+        <tr><td>Machine arrival<small>shoot and capacity push</small></td><td></td><td></td><td class="hot">Arrival shoot</td><td class="on">Lead time proof</td><td></td><td></td><td></td></tr>
+        <tr><td>Report<small>calls, quotes, kits, search views</small></td><td></td><td></td><td class="on">30-day</td><td class="on">60-day</td><td class="on">Monthly</td><td class="on">Monthly</td><td class="on">6-month review</td></tr>
+      </tbody>
+    </table></div>
+  </details>
+
+  <details class="sec"><summary><span class="mono">MONTH ONE: EVERY LISTING</span><h2>One name, one address, one trade-only story, everywhere GS appears.</h2><span class="open-l">Open</span></summary>
+    <p>Designers and contractors check a shop before they call. Today GS's listings speak to homeowners. By the end of December every one of them says the same thing: a trade cabinet shop, with homeowners sent to a partner.</p>
+    <div class="tbl-wrap"><table>
+      <thead><tr><th>#</th><th>LISTING</th><th>WHAT WE DO</th></tr></thead>
+      <tbody>
+        <tr><td class="num">01</td><td><b>Google Business Profile</b></td><td>Trade-only description, categories and services, new photos, Q&amp;A seeded with trade questions, hours, homeowner referral line.</td></tr>
+        <tr><td class="num">02</td><td><b>Yelp</b></td><td>Trade-only description, replies to recent reviews, profile details checked.</td></tr>
+        <tr><td class="num">03</td><td><b>Apple Maps</b></td><td>Claim through Apple Business Connect, match Google.</td></tr>
+        <tr><td class="num">04</td><td><b>Bing Places</b></td><td>Claim and match. Feeds Bing and ChatGPT search.</td></tr>
+        <tr><td class="num">05</td><td><b>Houzz Pro</b></td><td>Where designers look. Trade-only profile with GS's own work.</td></tr>
+        <tr><td class="num">06</td><td><b>Instagram</b></td><td>Trade-only bio, link, highlights for Cabinets, Finishes, Shop, Kit.</td></tr>
+        <tr><td class="num">07</td><td><b>LinkedIn</b></td><td>Company page plus Andy's profile, both trade-only.</td></tr>
+        <tr><td class="num">08</td><td><b>Facebook</b></td><td>None found. Create a simple page so the name is held <span class="ask">[CONFIRM]</span>.</td></tr>
+        <tr><td class="num">09</td><td><b>Nextdoor</b></td><td>Claim, homeowner referral line.</td></tr>
+        <tr><td class="num">10</td><td><b>BBB</b></td><td>Check and match, or claim.</td></tr>
+        <tr><td class="num">11</td><td><b>Angi, HomeAdvisor, Thumbtack</b></td><td>Claim or close. Homeowner leads go to the referral program.</td></tr>
+        <tr><td class="num">12</td><td><b>CSLB license record</b></td><td>Name and address match the site.</td></tr>
+        <tr><td class="num">13</td><td><b>Pleasanton Chamber</b></td><td>Member listing updated <span class="ask">[IF MEMBER]</span>.</td></tr>
+        <tr><td class="num">14</td><td><b>NKBA and ASID partner directories</b></td><td>Where designers find trade shops <span class="ask">[IF MEMBER, OR COST TO JOIN]</span>.</td></tr>
+        <tr><td class="num">15</td><td><b>Data aggregators</b></td><td>Data Axle, Foursquare and Localeze, which feed dozens of smaller directories.</td></tr>
+        <tr><td class="num">16</td><td><b>Showroom websites</b></td><td>Ask both showrooms to list GS with a link to the site.</td></tr>
+        <tr><td class="num">17</td><td><b>Old Gliding Shelves listings</b></td><td>Merge or point to GS <span class="ask">[CONFIRM HISTORY]</span>.</td></tr>
+      </tbody>
+    </table></div>
+  </details>
+
+  <details class="sec"><summary><span class="mono">ANSWER ARTICLES</span><h2>Six articles that answer what designers and contractors ask.</h2><span class="open-l">Open</span></summary>
+    <p>One a month, written so Google and AI assistants quote GS as the answer. Each one links to the matching page and the quote form. Twelve ideas below. We pick six with Andy and Angie, and their answers fill in the facts.</p>
+    <div class="tbl-wrap"><table>
+      <thead><tr><th>MONTH</th><th>ARTICLE</th><th>WHO ASKS IT</th></tr></thead>
+      <tbody>
+        <tr><td class="when">JAN</td><td>How long does a custom kitchen cabinet order take in the Bay Area?</td><td>GCs planning a schedule</td></tr>
+        <tr><td class="when">FEB</td><td>What a cabinet shop needs from you to quote a kitchen: a drawings checklist</td><td>Designers, remodelers</td></tr>
+        <tr><td class="when">MAR</td><td>Painted cabinet doors: MDF, HDF or solid wood, and which holds up</td><td>Designers spec'ing painted work</td></tr>
+        <tr><td class="when">APR</td><td>How designers order custom cabinets without losing the client</td><td>Designers</td></tr>
+        <tr><td class="when">MAY</td><td>Where to find overflow CNC or finishing capacity when your shop is booked</td><td>Cabinet shops</td></tr>
+        <tr><td class="when">JUN</td><td>Production line or custom cabinets: what to tell your client</td><td>Remodelers, designers</td></tr>
+        <tr><td class="when">BENCH</td><td>What 2K polyurethane is and why trade shops spray it</td><td>Designers</td></tr>
+        <tr><td class="when">BENCH</td><td>Frameless or face-frame cabinets: the real differences</td><td>Designers, homeowners' designers</td></tr>
+        <tr><td class="when">BENCH</td><td>Dovetail drawer boxes: Baltic birch, slides and what to spec</td><td>Designers, shops</td></tr>
+        <tr><td class="when">BENCH</td><td>PUR edge banding: why it matters at the sink and dishwasher</td><td>Designers, GCs</td></tr>
+        <tr><td class="when">BENCH</td><td>Panel-ready appliances: what to send the cabinet shop</td><td>Designers</td></tr>
+        <tr><td class="when">BENCH</td><td>Where to see custom cabinets in person in the Tri-Valley</td><td>Designers bringing clients</td></tr>
+      </tbody>
+    </table></div>
+  </details>
+
+  <details class="sec"><summary><span class="mono">KEY DATES</span><h2>The dates that set everything else.</h2><span class="open-l">Open</span></summary>
+    <p>2027 booking starts in December, not at the machine install. Trade partners plan spring jobs over the holidays, so the slots should be on offer before they commit elsewhere.</p>
+    <div class="dates">
+      <div class="date"><span class="mono">THIS WEEK, NOV 30</span><b>Interview with Andy and Angie</b><span>Open questions answered, including what we can film in the shop.</span></div>
+      <div class="date"><span class="mono">WEEK OF DEC 7</span><b>2027 booking opens</b><span>Andy calls and emails his trade contacts. Prototype review the same week.</span></div>
+      <div class="date"><span class="mono">WEEK OF DEC 14</span><b>Booking page live</b><span>One page on the GS domain: hold a 2027 slot or request a sample kit <span class="ask">[CONFIRM]</span>.</span></div>
+      <div class="date"><span class="mono"><span class="ask">[SET AT INTERVIEW]</span></span><b>Photo and video</b><span>A shop shoot if filming is allowed. If not, the backup plan under Social.</span></div>
+      <div class="date"><span class="mono">TUE JAN 12</span><b>Full site live</b><span>Leads with 2027 booking. Social and the sample kit go live with it.</span></div>
+      <div class="date"><span class="mono">FEB <span class="ask">[DATE TBD]</span></span><b>New machine arrives</b><span>Proof the capacity is real. "Spring slots are filling" push.</span></div>
+    </div>
+  </details>
+
+  <details class="sec"><summary><span class="mono">LAUNCH, WEEK BY WEEK</span><h2>The first 18 weeks in detail.</h2><span class="open-l">Open</span></summary>
+    <p>Weeks start on Monday. Holiday weeks are shaded. We keep them light, since shop and office time is short then <span class="ask">[CONFIRM SHOP HOLIDAY CLOSURE]</span>.</p>
+    <div class="gantt-wrap"><div class="gantt" id="gantt" role="table" aria-label="18-week rollout schedule"></div></div>
+    <div class="legend"><span><i></i>Build or active work</span><span><i class="light"></i>Ongoing, weekly</span><span><i class="ms2"></i>&nbsp;Milestone</span><span><i class="hol"></i>Holiday week</span></div>
+  </details>
+
+  <details class="sec"><summary><span class="mono">WHAT GETS DELIVERED</span><h2>Deliverables, and what we need from GS for each.</h2><span class="open-l">Open</span></summary>
+    <div class="tbl-wrap"><table>
+      <thead><tr><th>WHEN</th><th>WE DELIVER</th><th>WE NEED FROM GS</th></tr></thead>
+      <tbody>
+        <tr><td class="when">NOV 30 TO DEC 4</td><td>Interview with Andy and Angie. Answers go straight into the site copy and the booking message.</td><td>About an hour. The open questions are at the bottom of this page, filming first.</td></tr>
+        <tr><td class="when">DEC 7 TO 11</td><td>2027 booking opens: a call list and a short script for Andy, plus the booking email to his trade contacts. Prototype review: the full site.</td><td>His trade contact list (phone and email) and an hour to make calls. How many 2027 slots he can offer, and what holds a slot <span class="ask">[DEPOSIT?]</span>.</td></tr>
+        <tr><td class="when">DEC 14 TO 18</td><td>One-page booking site on the GS domain. Google Business Profile switched to trade only. LinkedIn starts with the booking announcement.</td><td>Domain access. Manager access to the Google Business Profile.</td></tr>
+        <tr><td class="when"><span class="ask">[SET AT INTERVIEW]</span></td><td>Photos and video. A shop shoot if filming is allowed. If not, Andy's phone clips from a short shot list, plus sample doors and finish boards photographed outside the shop.</td><td>A yes or no on filming, what is off limits, and a date.</td></tr>
+        <tr><td class="when">DEC 21 TO JAN 8</td><td>Copy matched to how Andy and Angie talk. Photos placed. Sample kit trade sheet and finish card designed. Form wired to the office email Angie uses.</td><td>Copy approval by Jan 6. Logo files, license number, address, phone. A kit count to start with <span class="ask">[25?]</span>.</td></tr>
+        <tr><td class="when">JAN 12</td><td>Full site live, leading with 2027 booking. Instagram starts. Launch email goes out.</td><td>Hosting access.</td></tr>
+        <tr><td class="when">JAN 18 TO FEB 5</td><td>Phase 2 pages: CNC Machining, Cabinet Builds, How We Work With the Trade, Service Area.</td><td>Lead times and minimums confirmed for the new machine.</td></tr>
+        <tr><td class="when">FEB 1 TO 26</td><td>Twelve Tri-Valley city pages, three a week, linked from the body and footer.</td><td>Nothing new. Uses the interview answers.</td></tr>
+        <tr><td class="when">FEB <span class="ask">[TBD]</span></td><td>Machine arrival shoot. Capacity campaign on site, social and email.</td><td>The delivery date as soon as it is known.</td></tr>
+        <tr><td class="when">FEB 11 / MAR 12</td><td>30-day and 60-day reports: kit requests, verified accounts, calls, shop visits, search and map views.</td><td>A 10-minute check-in on which kit requests became projects.</td></tr>
+      </tbody>
+    </table></div>
+  </details>
+
+  <details class="sec"><summary><span class="mono">SOCIAL</span><h2>The shop, the finish and twenty years of GS's own work.</h2><span class="open-l">Open</span></summary>
+    <p>GS already has an Instagram account, @gs_fine_finishers (251 followers, 80 posts, mostly reels of past projects with hashtag-only captions). We keep it, change the bio to trade only, and pull stills from the strongest reels for the site and new posts. Posts come from the shop and from GS's own past jobs, shown as close-ups captioned by door, finish and material. A trade partner's project is never posted. Instagram is where designers look. LinkedIn is where GCs, dealers and shop owners are. The Google Business Profile repeats the week's best photo with a trade-only line.</p>
+    <div class="two">
+      <div>
+        <h3>Cadence from Jan 12</h3>
+        <ul class="rule">
+          <li>Instagram: 3 posts a week (Mon reel, Wed carousel, Fri photo)</li>
+          <li>LinkedIn: starts Dec 15 with the 2027 booking announcement, then 2 posts a week from Andy's profile, shared to the company page</li>
+          <li>Google Business Profile: 1 post a week</li>
+          <li>Every post ends with one trade call to action: get a quote or a sample kit</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Rules</h3>
+        <ul class="rule">
+          <li>Never a trade partner's project, address or client. GS's own past jobs only, as close-ups.</li>
+          <li>Captions written for the trade, never homeowner language</li>
+          <li>Andy and Angie appear only if they agree to be on camera <span class="ask">[CONFIRM]</span></li>
+          <li>Filming in the shop only if Andy says yes <span class="ask">[ASK AT INTERVIEW]</span>. If not: he sends phone clips from a short shot list, and we photograph sample doors and finish boards outside the shop. The post plan below works either way.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="pillars">
+      <div><span class="pct">35%</span><h3>The finish</h3><p>Hands on doors, raking light, sheens side by side.</p></div>
+      <div><span class="pct">25%</span><h3>The shop</h3><p>CNC cuts, spray booth, crating for delivery.</p></div>
+      <div><span class="pct">20%</span><h3>Spec it</h3><p>How designers and GCs spec and order GS.</p></div>
+      <div><span class="pct">20%</span><h3>Capacity</h3><p>The new machine and what it means for lead times.</p></div>
+    </div>
+
+    <h3 style="margin-top:40px">First six weeks of posts</h3>
+    <div class="tbl-wrap"><table>
+      <thead><tr><th>WEEK</th><th>INSTAGRAM</th><th>LINKEDIN</th></tr></thead>
+      <tbody id="posts"></tbody>
+    </table></div>
+  </details>
+
+  <details class="sec"><summary><span class="mono">EMAIL</span><h2>One sequence that runs itself, and broadcasts tied to the machine.</h2><span class="open-l">Open</span></summary>
+    <div class="two">
+      <div>
+        <h3>Sample kit sequence</h3>
+        <p class="note" style="font-size:16px">Starts when a kit request is submitted. Steps for Andy or Angie are marked.</p>
+        <ul class="list">
+          <li><span class="mono">INSTANT</span><br><b>Your GS sample kit request.</b> Confirms the request and the 5-business-day ship window after the license check.</li>
+          <li><span class="mono">SHIP DAY</span><br><b>Your samples are on the way.</b> Tracking and what is in the box. The handwritten note goes in the box.</li>
+          <li><span class="mono">DELIVERY + 7 DAYS, ANDY OR ANGIE</span><br><b>Phone call:</b> "Did the samples land? Have a project coming up?" If no answer, a two-line email from Andy or Angie.</li>
+          <li><span class="mono">DELIVERY + 14 DAYS</span><br><b>Come see the finish room.</b> Shop visit invite with two time options.</li>
+          <li><span class="mono">DELIVERY + 30 DAYS</span><br><b>Spec lines for your next job.</b> Copy-ready spec lines, current lead time, Andy's direct number.</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Broadcasts, about two a month</h3>
+        <p class="note" style="font-size:16px">To GS's trade contacts plus everyone who has requested a kit.</p>
+        <ul class="list">
+          <li><span class="mono">DEC 8, FROM ANDY</span><br><b>Booking 2027 production now.</b> The new machine, two kitchens a day, and how to hold a slot.</li>
+          <li><span class="mono">JAN 12</span><br><b>A shop built for the trade.</b> The new site, the sample kit, the trade-only promise.</li>
+          <li><span class="mono">JAN 26</span><br><b>Spec lines for your next job.</b> Copy-ready lines for a finish schedule.</li>
+          <li><span class="mono">FEB 2</span><br><b>What changes in February.</b> The machine and your 2027 lead times.</li>
+          <li><span class="mono">ARRIVAL + 3 DAYS</span><br><b>It's here.</b> First run clip and an invitation to see it.</li>
+          <li><span class="mono">FEB 23</span><br><b>Spring slots are filling.</b> What is left and how to hold one.</li>
+          <li><span class="mono">MAR 9, APR 6, MAY 4, JUN 1</span><br><b>Shop Notes.</b> One finish, one lead time update, one spec tip, the month's article.</li>
+          <li><span class="mono">MAR 23</span><br><b>Bring a client to the showroom.</b> Where GS cabinets are on display.</li>
+          <li><span class="mono">APR 20</span><br><b>Project of the month.</b> A GS job, or a partner job shared with permission.</li>
+          <li><span class="mono">MAY 18</span><br><b>Summer slots.</b> Lead time now and what is open.</li>
+          <li><span class="mono">JUN 15</span><br><b>Six months as a trade shop.</b> What we built, what is next.</li>
+        </ul>
+      </div>
+    </div>
+    <p style="margin-top:22px">Optional: a cold outreach list of Tri-Valley and East Bay designers, remodelers and cabinet shops, written for the trade and sent from Andy's address <span class="ask">[CONFIRM IN SCOPE]</span>.</p>
+  </details>
+
+  <details class="sec"><summary><span class="mono">OPEN QUESTIONS FOR ANDY AND ANGIE</span><h2>What we need answered at this week's interview.</h2><span class="open-l">Open</span></summary>
+    <div class="two">
+      <ul class="list">
+        <li><b>What can we film?</b> Shop floor, CNC, spray booth, his face, his voice. What is off limits (other clients' parts, the building, signage), and when.</li>
+        <li><b>2027 booking:</b> how many slots, what holds one (deposit or signed quote), and who he will call first.</li>
+        <li><b>Homeowner work:</b> about 126 five-star Yelp reviews, all from homeowners, for cabinet painting, refacing, gliding shelves and closets. What share of revenue is that today? Stop it, refer it to trade partners, or keep it off the trade site?</li>
+        <li>His site says painted doors are one-piece MDF/HDF. Is every painted door HDF? The "isn't that just MDF" answer depends on it.</li>
+        <li>His site lists laminate and wood-grain melamine but no staining. Does he stain?</li>
+        <li>Will he warranty the 2K finish against cracking? Which sheens, and which paint brand?</li>
+        <li>Minimum order, and the lead time he can promise once the new machine runs.</li>
+        <li>Delivery range, and whether he ships.</li>
+        <li>Will he finish parts that other shops build? Minimum for that work?</li>
+      </ul>
+      <ul class="list">
+        <li>Does GS invoice designers directly, or only through a GC or shop?</li>
+        <li>Is there a production line and a custom line, or one menu? Door styles and colors offered.</li>
+        <li>Payment terms for trade accounts and the first-order deposit.</li>
+        <li>Will a trade partner give an anonymous quote (role, region and years only)?</li>
+        <li>The trade contact list: is there one, and in what form?</li>
+        <li><b>Photos:</b> a shared album of his original job photos and videos (the reels' source files), and a few sample doors and a sheen board we can photograph.</li>
+        <li><b>Showrooms:</b> which two showrooms carry GS cabinets, what is on display, and are they OK being named and linked? Is a display planned for the new shop?</li>
+        <li>Which CNC quoting software trade partners use today, and should the site link to it?</li>
+        <li>The machine delivery date, his CSLB license number and hours. Address, phone and email are taken from his current site.</li>
+      </ul>
+    </div>
+    <h3 style="margin-top:36px">How GS runs jobs today (so we add nothing new to manage)</h3>
+    <p class="note" style="font-size:16px">Everything we build plugs into what Andy and Angie already use. If something would need a new login or a new weekly chore, we change the plan, not their routine.</p>
+    <div class="two">
+      <ul class="list">
+        <li><b>Scheduling:</b> how does the shop track what is in production each week today? A whiteboard, a spreadsheet, a calendar, the cabinet software? The production board should read from that, not from a new sheet.</li>
+        <li><b>Quotes and invoices:</b> what do they quote and invoice in (QuickBooks, a spreadsheet, the cabinet software)? Is there a CRM or contact list, and where do leads go now?</li>
+        <li><b>Email and phone:</b> which inbox and phone get new inquiries today? Is that Angie? That is where the quote form, the Ask the shop emails and the estimator leads should land.</li>
+        <li><b>Who would touch the site:</b> Angie runs the office. Would she, or anyone else, update the board or answer the questions people email in? What would make that a two-minute job, using tools she already has?</li>
+      </ul>
+      <ul class="list">
+        <li><b>Drawings:</b> does GS draw? Design drawings from a sketch and measurements, shop drawings for sign-off, or only build from drawings the designer or GC sends? The site currently says both; we need to know which is true.</li>
+        <li><b>Drawing software:</b> what does he draw and cut in (Cabinet Vision, Mozaik, KCD, AutoCAD, SketchUp)? Can it export a cut list or a weekly production list we could feed into the board?</li>
+        <li><b>File formats he takes:</b> PDF, DWG, DXF, photos of a hand sketch?</li>
+        <li><b>If he does not draw:</b> remodelers without a designer need someone who does. A drafting partner he can refer them to, or a paid drawing service, could fill that gap.</li>
+      </ul>
+    </div>
+  </details>
+
+  <footer class="mono"><span>REMODELERRANK FOR GS FINE FINISHERS</span><span>DRAFT FOR REVIEW. DATES MOVE WITH THE MACHINE DELIVERY.</span></footer>
+</div>
+
+<script>
+(function () {
+  var weeks = ['NOV 30','DEC 7','DEC 14','DEC 21','DEC 28','JAN 4','JAN 11','JAN 18','JAN 25','FEB 1','FEB 8','FEB 15','FEB 22','MAR 1','MAR 8','MAR 15','MAR 22','MAR 29'];
+  var N = weeks.length, hol = [4, 5];
+  // [label, sub, bars [[start,end,light]], milestones [week]]
+  var rows = [
+    ['THIS WEEK'],
+    ['Interview with Andy and Angie', 'Including what we can film', [], [1]],
+    ['2027 BOOKING'],
+    ['Andy calls trade contacts', 'Call list and script from us', [[2, 3]], []],
+    ['Booking page live', 'One page: hold a slot or get a kit', [[2, 3]], [3]],
+    ['Booking announcements', 'Email, LinkedIn, launch, machine', [], [2, 3, 7, 11, 13]],
+    ['WEBSITE'],
+    ['Prototype review', '', [], [2]],
+    ['Copy, photos, form wiring', 'Full site final build', [[3, 6]], []],
+    ['Full site live', 'Tue Jan 12', [], [7]],
+    ['Phase 2 pages', 'CNC, Builds, How We Work, Area', [[8, 10]], []],
+    ['Tri-Valley city pages', '12 pages, 3 a week', [[10, 13]], []],
+    ['PHOTO AND VIDEO'],
+    ['Shop shoot or backup plan', 'Depends on the filming answer', [[2, 4, 1]], []],
+    ['Machine arrival', 'February, date TBD', [[10, 13, 1]], [11]],
+    ['SAMPLE KIT'],
+    ['Trade sheet and finish card', 'Design and print', [[4, 6]], []],
+    ['Kits ready to ship', '', [[7, N, 1]], [7]],
+    ['SOCIAL'],
+    ['Google Business Profile', 'Trade-only update, then weekly', [[7, N, 1]], [3]],
+    ['LinkedIn', 'Booking first, then 2 a week', [[3, N, 1]], []],
+    ['Instagram', '3 posts a week', [[6, 6], [7, N, 1]], []],
+    ['EMAIL'],
+    ['Sample kit sequence', 'Built, then runs on its own', [[5, 6], [7, N, 1]], []],
+    ['Shop Notes monthly', 'From Mar 9', [[15, N, 1]], []],
+    ['REPORTING'],
+    ['30 and 60 day reports', 'Feb 11 and Mar 12', [], [11, 15]]
+  ];
+  var g = document.getElementById('gantt'), h = '<div class="wk" style="border-left:0;text-align:left;padding-left:0">WEEK OF</div>';
+  weeks.forEach(function (w, i) { h += '<div class="wk' + (hol.indexOf(i + 1) > -1 ? ' hol' : '') + '">' + w.replace(' ', '<br>') + '</div>'; });
+  rows.forEach(function (r) {
+    if (r.length === 1) { h += '<div class="group">' + r[0] + '</div>'; return; }
+    h += '<div class="lab">' + r[0] + (r[1] ? '<small>' + r[1] + '</small>' : '') + '</div>';
+    for (var wk = 1; wk <= N; wk++) {
+      var inner = '';
+      r[2].forEach(function (b) {
+        if (wk >= b[0] && wk <= b[1]) inner += '<span class="bar' + (b[2] ? ' light' : '') + '" style="left:' + (wk === b[0] ? '3px' : '0') + ';right:' + (wk === b[1] ? '3px' : '0') + '"></span>';
+      });
+      if (r[3].indexOf(wk) > -1) inner += '<span class="ms" title="Milestone"></span>';
+      h += '<div class="cell' + (hol.indexOf(wk) > -1 ? ' hol' : '') + '">' + inner + '</div>';
+    }
+  });
+  g.innerHTML = h;
+
+  var posts = [
+    ['JAN 11', 'LAUNCH WEEK',
+      ['Reel: a hand across a painted door under raking light. "No grain. No seam."', 'Carousel: why painted wood doors crack at the joints, and why ours are HDF', 'Photo: the sample kit laid out, "what trade partners get in the mail"'],
+      ['We are a trade-only shop. What that means for designers and GCs.', 'New capacity in 2027: one kitchen every two weeks to two a day.']],
+    ['JAN 18', '',
+      ['Reel: the CNC cutting a sheet, close on the bit', 'Carousel: how to spec a GS door in your finish schedule', 'Photo: matte, satin and semi-gloss side by side'],
+      ['Why we never post your projects.', 'Spec lines designers can paste into a finish schedule.']],
+    ['JAN 25', '',
+      ['Reel: one pass in the spray booth', 'Carousel: "Isn\'t HDF just MDF?"', 'Photo: edge profiles up close'],
+      ['Is finishing backing up your shop? Finish-only work for other shops.', 'What happens after you request a sample kit, step by step.']],
+    ['FEB 1', 'COUNTDOWN',
+      ['Reel: boxes crated and staged for delivery', 'Carousel: four finishes and where each one works', 'Photo: "New machine lands this month"'],
+      ['How lead times change after the February install.', 'A day in the finish room (Andy on camera if willing).']],
+    ['FEB 8', 'MACHINE WEEK (DATE TBD)',
+      ['Reel: the new machine arrives', 'Carousel: what two kitchens a day means for your schedule', 'Photo: first parts off the new machine'],
+      ['It\'s here: arrival and first run.', 'Behind the install: what we changed in the shop.']],
+    ['FEB 15', '',
+      ['Reel: first kitchen through the new line, start to crate', 'Carousel: production line vs. custom line', 'Photo: finish of the week'],
+      ['Spring slots are filling: what is left.', 'A word from a trade partner (anonymous, if approved).']]
+  ];
+  var t = '';
+  posts.forEach(function (p) {
+    t += '<tr><td class="when">' + p[0] + (p[1] ? '<br><span class="mono" style="font-size:10.5px">' + p[1] + '</span>' : '') + '</td><td>' +
+      p[2].map(function (x, i) { return '<span class="ch">' + ['MON', 'WED', 'FRI'][i] + '</span>' + x; }).join('<br><br>') + '</td><td>' +
+      p[3].map(function (x, i) { return '<span class="ch">' + ['TUE', 'THU'][i] + '</span>' + x; }).join('<br><br>') + '</td></tr>';
+  });
+  document.getElementById('posts').innerHTML = t;
+})();
+</script>

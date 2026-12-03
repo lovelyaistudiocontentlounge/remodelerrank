@@ -1,0 +1,92 @@
+<!--meta {
+  "title": "Ballpark Cabinet Estimate for the Trade | GS Fine Finishers",
+  "description": "Get a ballpark price range and the earliest ship week for a custom kitchen, vanity or built-in from GS Fine Finishers, then send drawings for a quote.",
+  "crumbs": [["estimate.html", "Ballpark Estimate"]]
+} -->
+<section class="page-hero" data-job="Optional feature. Gives designers a number for their client fast, and turns that into a quote request with the project described." data-optional>
+  <div class="wrap">
+    <span class="kicker">BALLPARK ESTIMATE</span>
+    <h1>A number for your client <em>in one minute.</em></h1>
+    <p class="lede">A few details give you a price range and the earliest ship week. Send drawings when you are ready for an exact quote. <span class="ask">[SAMPLE RATES UNTIL ANDY SETS PRICING]</span></p>
+  </div>
+</section>
+
+<section class="sect">
+  <div class="wrap est-grid">
+    <form class="estimator">
+      <fieldset class="est-q">
+        <legend><span>01</span>What are you building?</legend>
+        <div class="choice-row">
+          <label class="choice"><input type="radio" name="type" value="kitchen" checked><span>Kitchen</span></label>
+          <label class="choice"><input type="radio" name="type" value="vanity"><span>Vanity</span></label>
+          <label class="choice"><input type="radio" name="type" value="builtin"><span>Built-in or pantry</span></label>
+          <label class="choice"><input type="radio" name="type" value="laundry"><span>Laundry or mudroom</span></label>
+        </div>
+      </fieldset>
+      <div class="est-q">
+        <label for="feet" class="legend"><span>02</span><b class="feet-l">Linear feet of base and upper cabinets</b> <output class="feet-out">30 ft</output></label>
+        <input type="range" id="feet" name="feet" min="4" max="70" step="1" value="30">
+        <p class="hint feet-hint">Not sure? A small kitchen runs about 20 ft, an average one 30, a large one 45 or more.</p>
+      </div>
+      <div class="est-q">
+        <span class="legend" id="tall-l"><span>03</span><b class="tall-l">Tall cabinets: pantry, oven or fridge surround</b></span>
+        <div class="stepper" role="group" aria-labelledby="tall-l"><button type="button" data-step="-1" data-for="tall" aria-label="One fewer">&minus;</button><output class="tall-out">2</output><input type="hidden" name="tall" value="2" min="0" max="10"><button type="button" data-step="1" data-for="tall" aria-label="One more">+</button></div>
+      </div>
+      <fieldset class="est-q q-island">
+        <legend><span>04</span>Island</legend>
+        <div class="choice-row">
+          <label class="choice"><input type="radio" name="island" value="none"><span>No island</span></label>
+          <label class="choice"><input type="radio" name="island" value="small" checked><span>Up to 8 ft</span></label>
+          <label class="choice"><input type="radio" name="island" value="large"><span>Over 8 ft</span></label>
+        </div>
+      </fieldset>
+      <fieldset class="est-q">
+        <legend><span>05</span>Which line?</legend>
+        <div class="choice-row">
+          <label class="choice"><input type="radio" name="line" value="production"><span>Production line<small>Set styles and colors</small></span></label>
+          <label class="choice"><input type="radio" name="line" value="custom" checked><span>Custom line<small>Built to your drawings</small></span></label>
+        </div>
+      </fieldset>
+      <fieldset class="est-q">
+        <legend><span>06</span>Finish</legend>
+        <div class="choice-row">
+          <label class="choice"><input type="radio" name="finish" value="painted" checked><span>Painted</span></label>
+          <label class="choice"><input type="radio" name="finish" value="stained"><span>Stained</span></label>
+          <label class="choice"><input type="radio" name="finish" value="clear"><span>Natural wood</span></label>
+          <label class="choice"><input type="radio" name="finish" value="twotone"><span>Two-tone</span></label>
+        </div>
+      </fieldset>
+      <fieldset class="est-q">
+        <legend><span>07</span>Extras</legend>
+        <div class="choice-row">
+          <label class="choice"><input type="checkbox" name="rollouts"><span>Roll-out shelves</span></label>
+          <label class="choice q-panels"><input type="checkbox" name="panels"><span>Appliance panels</span></label>
+          <label class="choice q-glass"><input type="checkbox" name="glass"><span>Glass-front doors</span></label>
+          <label class="choice"><input type="checkbox" name="assembled" checked><span>Assembled boxes</span></label>
+        </div>
+      </fieldset>
+      <fieldset class="est-q">
+        <legend><span>08</span>Delivery</legend>
+        <div class="choice-row">
+          <label class="choice"><input type="radio" name="delivery" value="pickup"><span>Pickup</span></label>
+          <label class="choice"><input type="radio" name="delivery" value="trivalley" checked><span>Tri-Valley</span></label>
+          <label class="choice"><input type="radio" name="delivery" value="eastbay"><span>East Bay</span></label>
+          <label class="choice"><input type="radio" name="delivery" value="southbay"><span>South Bay, Peninsula, SF</span></label>
+          <label class="choice"><input type="radio" name="delivery" value="farther"><span>Farther</span></label>
+        </div>
+      </fieldset>
+    </form>
+
+    <aside class="est-result" id="est-result" aria-live="polite">
+      <span class="k">YOUR BALLPARK</span>
+      <b class="range">$0</b>
+      <span class="k" style="margin-top:22px">EARLIEST SHIP WEEK</span>
+      <b class="ship">...</b>
+      <p class="ship-why"></p>
+      <ul class="est-lines"></ul>
+      <a class="btn go" href="trade-partner.html#kit-form">Send Drawings for an Exact Quote</a>
+      <p class="fine">A ballpark, not a quote. Final price comes from your drawings, materials and hardware. <a href="production-board.html">See open weeks</a></p>
+    </aside>
+  </div>
+  <a class="est-bar" href="#est-result"><b>$0</b><span>...</span></a>
+</section>
